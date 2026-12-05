@@ -34,7 +34,7 @@ export default function AboutPage() {
 
             <div className={styles.copy}>
               <CuteBow className={styles.bow} />
-              <span className="eyebrow">Thương hiệu cá nhân</span>
+              <span className="eyebrow">Mẫu ảnh tự do</span>
               <h1 className={styles.title}>{siteConfig.fullName}</h1>
               <p className={styles.subtitle}>
                 {siteConfig.tagline} · {siteConfig.location}

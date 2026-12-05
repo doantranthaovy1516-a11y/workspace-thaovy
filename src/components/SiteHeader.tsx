@@ -27,7 +27,7 @@ export function SiteHeader() {
             <span className={`signature ${styles.brandName}`}>{siteConfig.brandName}</span>
             <CuteSparkle size={14} className={styles.brandSparkle} />
           </span>
-          <span className={styles.brandSub}>personal journal &amp; visuals</span>
+          <span className={styles.brandSub}>model &amp; portfolio</span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Điều hướng chính">

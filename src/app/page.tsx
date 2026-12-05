@@ -301,8 +301,8 @@ export default function HomePage() {
         <div className="container">
           <ScrollReveal className={styles.sectionHeader}>
             <div>
-              <span className="eyebrow">Bộ sưu tập nhiếp ảnh</span>
-              <h2 className={styles.sectionTitle}>Các album ảnh mình đã chụp</h2>
+              <span className="eyebrow">Portfolio</span>
+              <h2 className={styles.sectionTitle}>Các bộ ảnh của mình</h2>
             </div>
             <Link href="/gallery" className={styles.sectionLink}>
               Xem tất cả album
@@ -403,11 +403,11 @@ export default function HomePage() {
                 cảm ơn bạn đã ghé thăm góc nhỏ của mình!
               </span>
               <h2 className={styles.bannerTitle}>
-                Cùng nhau tạo nên những câu chuyện và khung hình thật đẹp nhé.
+                Cùng nhau tạo nên những khung hình thật đẹp nhé.
               </h2>
               <p className={styles.bannerCopy}>
-                Dù là một lời chào dễ thương, ý tưởng chụp ảnh mới hay cơ hội hợp tác thương hiệu,
-                mình luôn vui khi nhận được tin nhắn từ bạn.
+                Dù bạn là nhiếp ảnh gia, local brand hay studio đang tìm mẫu, cứ nhắn mình để cùng
+                trao đổi concept và lịch chụp nhé.
               </p>
               <div className={styles.bannerActions}>
                 <a href={`mailto:${siteConfig.email}`} className="btn-light" id="banner-cta-email">

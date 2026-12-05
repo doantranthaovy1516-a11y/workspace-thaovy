@@ -24,72 +24,72 @@ export const siteConfig = {
   brandName: "Thảo Vy",
   fullName: "Đoàn Trần Thảo Vy",
   nickname: "Vy",
-  tagline: "Personal Brand · Nhiếp ảnh & Đời sống",
+  tagline: "Mẫu ảnh tự do · Street style & Editorial",
   location: "TP. Hồ Chí Minh, Việt Nam",
   email: "hello@thaovy.studio",
   heroGreeting: "xin chào, mình là",
   heroName: "Thảo Vy",
-  heroHeadline: "lưu giữ ánh sáng dịu dàng & câu chuyện đời thường.",
+  heroHeadline: "cá tính ngoài phố, sang trọng trong khung hình.",
   heroSummary:
-    "Góc nhỏ mang đậm dấu ấn cá nhân của mình — nơi chia sẻ các bộ ảnh tự chụp, phong cách sống nhẹ nhàng, định hướng phát triển bản thân và kết nối cùng bạn qua mọi kênh mạng xã hội.",
+    "Mình là mẫu ảnh tự do tại TP. Hồ Chí Minh, hợp nhất với street style và editorial. Tự nhiên trước máy, vui vẻ khi làm việc cùng ekip — đang nhận lịch chụp với nhiếp ảnh gia, local brand và studio.",
   quickFacts: [
     { label: "Đang sống tại", value: "TP. Hồ Chí Minh" },
-    { label: "Lĩnh vực", value: "Visual, Photography & Lifestyle" },
-    { label: "Vibe chủ đạo", value: "Nhẹ nhàng · Ấm áp · Chân thực" },
-    { label: "Trạng thái", value: "Sẵn sàng hợp tác sáng tạo" },
+    { label: "Công việc", value: "Mẫu ảnh tự do (freelance)" },
+    { label: "Concept hợp nhất", value: "Street style · Editorial" },
+    { label: "Trạng thái", value: "Đang nhận lịch chụp" },
   ],
   personalTraits: [
-    "Ảnh phim 35mm",
-    "Slow Living",
-    "Cà phê sáng",
-    "Thẩm mỹ tối giản",
-    "Kể chuyện bằng hình ảnh",
-    "Nhật ký đời sống",
+    "Phóng khoáng",
+    "Thích là làm",
+    "Sáng tạo",
+    "Thẳng thắn",
+    "Tự nhiên trước máy",
+    "Dễ làm việc cùng",
   ],
   aboutBio: [
-    "Xin chào, mình là Thảo Vy — một người yêu ánh sáng tự nhiên, thích cầm máy chụp lại những khoảnh khắc bình yên và kể câu chuyện cá nhân qua hình ảnh cùng con chữ.",
-    "Website này giống như một cuốn sổ tay nhỏ của riêng mình: đơn giản, gần gũi, nơi bạn có thể hiểu thêm về con người mình, phong cách mình theo đuổi, xem lại các bộ ảnh đã chụp và ghé thăm những kênh mạng xã hội hằng ngày của mình.",
+    "Chào bạn, mình là Thảo Vy — mẫu ảnh tự do tại TP. Hồ Chí Minh. Mình sống khá phóng khoáng, thích là làm, nên khi đứng trước ống kính mình luôn sẵn sàng thử dáng mới, biểu cảm mới thay vì chỉ giữ một kiểu an toàn.",
+    "Mình hay có ý tưởng và quen nói thẳng điều mình nghĩ, nên trong buổi chụp mình thích góp ý concept, outfit hay góc máy — đồng thời cũng lắng nghe để cả ekip cùng ra được khung hình ưng ý nhất. Mình vừa cần khoảng riêng, vừa thích gặp gỡ, nên làm việc với ekip mới cũng không ngại.",
+    "Nếu bạn là nhiếp ảnh gia đang tìm mẫu cho series mới, một local brand cần lookbook, hay studio cần mẫu cho concept áo dài, kỷ yếu — cứ nhắn mình nhé.",
   ],
   vision: {
     eyebrow: "Mong muốn cá nhân",
     handwritten: "my little dream",
-    title: "Lan tỏa năng lượng dịu dàng và truyền cảm hứng sống có gu",
+    title: "Mỗi buổi chụp là một lần thử phiên bản mới của chính mình",
     description:
-      "Mình mong muốn xây dựng một thương hiệu cá nhân chân thật — nơi mọi người cảm thấy thư giãn, được truyền cảm hứng về thẩm mỹ, nhiếp ảnh và cách trân trọng từng khoảnh khắc nhỏ trong đời sống thường nhật.",
-    quote:
-      "Không cần quá cầu kỳ hay ồn ào — chỉ cần giữ được sự tinh tế và cảm xúc thật trong từng điều mình tạo ra.",
+      "Mình muốn xây một portfolio đa dạng nhưng vẫn rõ chất riêng: phóng khoáng, có chính kiến và không ngại thử. Điều mình mong nhất là ekip rời buổi chụp với những khung hình ưng ý và cảm giác làm việc thật thoải mái.",
+    quote: "Thích là làm — rồi cùng nhau làm cho thật đẹp.",
   },
   direction: {
     eyebrow: "Định hướng phát triển",
     handwritten: "growing forward",
-    title: "Từng bước xây dựng dấu ấn sáng tạo bền vững",
+    title: "Từng bước làm dày portfolio và mở rộng hợp tác",
     goals: [
       {
         step: "01",
-        title: "Phát triển nội dung hình ảnh & Bộ ảnh cá nhân",
+        title: "Mở rộng portfolio street style & editorial",
         detail:
-          "Đầu tư chiều sâu cho các series ảnh phim, ảnh chân dung đời sống và lookbook mang màu sắc nhận diện riêng.",
+          "Thử thêm nhiều bối cảnh phố, ánh sáng studio và kiểu styling khác nhau để bộ ảnh ngày càng đa dạng.",
       },
       {
         step: "02",
-        title: "Mở rộng cộng đồng trên các kênh Social",
+        title: "Đồng hành cùng nhiếp ảnh gia & local brand",
         detail:
-          "Chia sẻ đều đặn vlog, nhật ký đời sống và góc nhìn sáng tạo trên Instagram, TikTok, YouTube và Threads.",
+          "Nhận chụp series cá nhân cùng nhiếp ảnh gia và lookbook cho các thương hiệu thời trang trẻ.",
       },
       {
         step: "03",
-        title: "Đồng hành cùng các thương hiệu đồng điệu",
+        title: "Hợp tác với studio áo dài & kỷ yếu",
         detail:
-          "Hợp tác với các thương hiệu thời trang, làm đẹp, cà phê và lifestyle theo hướng tự nhiên, giàu cảm xúc.",
+          "Làm mẫu cho các concept áo dài, cổ phục và kỷ yếu, mang chút cá tính riêng vào nét truyền thống.",
       },
     ] satisfies RoadmapGoal[],
   },
   personalStyle: {
     eyebrow: "Phong cách của bản thân",
     handwritten: "my aesthetic & vibe",
-    title: "Nữ tính, ấm áp và giản đơn nhưng vẫn có điểm nhấn riêng",
+    title: "Cá tính ngoài phố, sang trọng trong khung hình",
     description:
-      "Phong cách mình theo đuổi là sự giao thoa giữa nét mộc mạc của gam kem ấm, sự ngọt ngào tinh tế của hồng phấn và chút cá tính sâu lắng từ đỏ cherry.",
+      "Hai concept mình hợp nhất là street style tự do và editorial chỉn chu. Bảng màu nhận diện vẫn là kem ấm, hồng phấn và đỏ cherry — mềm mại nhưng luôn có điểm nhấn.",
     palette: [
       { name: "Kem ấm", hex: "#F6EFE7" },
       { name: "Hồng phấn", hex: "#F7D6DF" },
@@ -100,49 +100,49 @@ export const siteConfig = {
     pillars: [
       {
         number: "01",
-        title: "Ánh sáng tự nhiên",
-        caption: "Soft & Warm Light",
+        title: "Street style cá tính",
+        caption: "Free & Bold",
         description:
-          "Ưa thích ánh nắng sớm, khung cửa sổ và tông màu ấm tạo cảm giác gần gũi, dễ chịu ngay từ ánh nhìn đầu tiên.",
+          "Outfit mạnh, dáng tự do, năng lượng phóng khoáng giữa phố — không gò bó trong một kiểu pose.",
       },
       {
         number: "02",
-        title: "Tối giản có chiều sâu",
-        caption: "Less but Better",
+        title: "Editorial sang trọng",
+        caption: "Editorial Mood",
         description:
-          "Bố cục gọn gàng, khoảng thở thoáng đãng, tập trung vào cảm xúc thật thay vì quá nhiều chi tiết rườm rà.",
+          "Tone màu đậm, ánh sáng có chủ đích, thần thái chỉn chu như một trang tạp chí.",
       },
       {
         number: "03",
-        title: "Chi tiết nhỏ đáng yêu",
-        caption: "Sweet Little Touches",
+        title: "Tự nhiên trước máy",
+        caption: "Natural on Camera",
         description:
-          "Yêu thích những điểm xuyết nhẹ nhàng như sổ tay, nét chữ viết tay, nơ mảnh và màu hồng phấn dịu mắt.",
+          "Không cần hướng dẫn quá nhiều — mình tự chuyển dáng, đổi biểu cảm theo nhịp bấm máy.",
       },
       {
         number: "04",
-        title: "Chân thực & Gần gũi",
-        caption: "Authentic Voice",
+        title: "Vui vẻ & thẳng thắn",
+        caption: "Easy to Work With",
         description:
-          "Chia sẻ đúng điều mình trải nghiệm trong đời sống — để mỗi bài viết và khung hình đều mang hơi thở thật.",
+          "Không khí buổi chụp thoải mái; có ý tưởng là mình góp, cần chỉnh là mình nói rõ để cả ekip đỡ mất thời gian.",
       },
     ] satisfies StylePillar[],
   },
   collaborations: [
     {
-      title: "Bộ ảnh thương hiệu & Lookbook",
+      title: "Mẫu cho nhiếp ảnh gia",
       description:
-        "Lên ý tưởng nghệ thuật, chụp ảnh sản phẩm và lookbook mang tông màu tự nhiên, giàu cảm xúc.",
+        "Chụp series cá nhân theo concept street style hoặc editorial; sẵn sàng cùng lên ý tưởng trước buổi chụp.",
     },
     {
-      title: "Sáng tạo nội dung Lifestyle",
+      title: "Lookbook cho shop & local brand",
       description:
-        "Xây dựng bài viết, nhật ký hình ảnh và video ngắn chân thực trên các nền tảng mạng xã hội.",
+        "Làm mẫu trang phục, phụ kiện cho bộ sưu tập mới, ảnh sản phẩm và nội dung mạng xã hội.",
     },
     {
-      title: "Hợp tác biên tập & Chia sẻ",
+      title: "Studio áo dài & kỷ yếu",
       description:
-        "Viết bài cảm nhận, trải nghiệm không gian, du lịch chậm và các câu chuyện thương hiệu cá nhân.",
+        "Làm mẫu cho concept áo dài, cổ phục, kỷ yếu và ảnh mẫu để studio giới thiệu dịch vụ.",
     },
   ],
   navLinks: [
