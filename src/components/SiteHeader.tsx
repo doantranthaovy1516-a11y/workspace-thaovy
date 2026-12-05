@@ -24,7 +24,7 @@ export function SiteHeader() {
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.brand} onClick={() => setMenuOpen(false)}>
           <span className={styles.brandRow}>
-            <span className={styles.brandName}>{siteConfig.brandName}</span>
+            <span className={`signature ${styles.brandName}`}>{siteConfig.brandName}</span>
             <CuteSparkle size={14} className={styles.brandSparkle} />
           </span>
           <span className={styles.brandSub}>personal journal &amp; visuals</span>

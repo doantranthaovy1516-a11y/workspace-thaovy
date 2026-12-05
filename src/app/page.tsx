@@ -24,7 +24,10 @@ export default function HomePage() {
         <div className={`container ${styles.heroGrid}`}>
           <ScrollReveal className={styles.heroCopy} distance={20}>
             <span className={`handwritten ${styles.heroScript}`}>{siteConfig.heroGreeting}</span>
-            <h1 className={styles.heroTitle}>{siteConfig.heroHeadline}</h1>
+            <h1 className={styles.heroTitle}>
+              <span className={`signature ${styles.heroName}`}>{siteConfig.heroName}</span>
+              <span className={styles.heroHeadline}>{siteConfig.heroHeadline}</span>
+            </h1>
             <p className={styles.heroSummary}>{siteConfig.heroSummary}</p>
 
             <div className={styles.heroActions}>

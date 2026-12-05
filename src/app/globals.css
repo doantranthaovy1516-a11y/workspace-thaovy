@@ -27,6 +27,7 @@
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: var(--font-dancing), cursive;
+  --font-signature: var(--font-great-vibes), var(--font-dancing), cursive;
 
   /* Spacing & Radii */
   --container-max: 1120px;
@@ -143,6 +144,17 @@ h4 {
   font-weight: 600;
   color: var(--accent-rose);
   line-height: 1.2;
+}
+
+/* Chữ ký tên "Thảo Vy" — script calligraphy, viền nét mảnh để chữ đậm hơn */
+.signature {
+  font-family: var(--font-signature);
+  font-weight: 400;
+  color: var(--accent-cherry);
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+  word-spacing: 0.12em;
+  line-height: 1.15;
 }
 
 /* Bouncy Soft Pill Buttons */

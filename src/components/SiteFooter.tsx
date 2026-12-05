@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brandCol}>
-          <p className={styles.brandName}>{siteConfig.brandName}</p>
+          <p className={`signature ${styles.brandName}`}>{siteConfig.brandName}</p>
           <p className={styles.tagline}>{siteConfig.tagline}</p>
           <div className={styles.metaList}>
             <span className={styles.metaItem}>

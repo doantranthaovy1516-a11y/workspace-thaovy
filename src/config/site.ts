@@ -22,13 +22,14 @@ export interface RoadmapGoal {
 
 export const siteConfig = {
   brandName: "Thảo Vy",
-  fullName: "Nguyễn Thảo Vy",
+  fullName: "Đoàn Trần Thảo Vy",
   nickname: "Vy",
   tagline: "Personal Brand · Nhiếp ảnh & Đời sống",
   location: "TP. Hồ Chí Minh, Việt Nam",
   email: "hello@thaovy.studio",
   heroGreeting: "xin chào, mình là",
-  heroHeadline: "Thảo Vy — lưu giữ ánh sáng dịu dàng & câu chuyện đời thường.",
+  heroName: "Thảo Vy",
+  heroHeadline: "lưu giữ ánh sáng dịu dàng & câu chuyện đời thường.",
   heroSummary:
     "Góc nhỏ mang đậm dấu ấn cá nhân của mình — nơi chia sẻ các bộ ảnh tự chụp, phong cách sống nhẹ nhàng, định hướng phát triển bản thân và kết nối cùng bạn qua mọi kênh mạng xã hội.",
   quickFacts: [

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Cormorant_Garamond, Dancing_Script } from "next/font/google";
+import { Be_Vietnam_Pro, Cormorant_Garamond, Dancing_Script, Great_Vibes } from "next/font/google";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -28,6 +28,14 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
+// Chữ ký "Thảo Vy": script calligraphy nét thanh–đậm, có đủ dấu tiếng Việt
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin", "vietnamese"],
+  weight: "400",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${siteConfig.brandName} — ${siteConfig.tagline}`,
@@ -46,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}

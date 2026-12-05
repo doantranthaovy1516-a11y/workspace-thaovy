@@ -23,9 +23,24 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.45rem, 4.9vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   line-height: 1.1;
   color: var(--text-primary);
+}
+
+.heroName {
+  /* chừa chỗ cho dấu hỏi và nét móc của chữ script */
+  padding: 0.12em 0.1em 0.08em 0;
+  margin-left: -0.04em;
+  font-size: clamp(4.2rem, 9vw, 6.6rem);
+  line-height: 1.05;
+}
+
+.heroHeadline {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.15;
 }
 
 .heroSummary {
