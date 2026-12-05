@@ -19,7 +19,7 @@ export default function AboutPage() {
             <div className={styles.portraitCard}>
               <div className={styles.portraitWrap}>
                 <Image
-                  src="/images/hero-portrait.jpg"
+                  src="/images/portfolio/td-01.jpg"
                   alt={siteConfig.fullName}
                   fill
                   priority

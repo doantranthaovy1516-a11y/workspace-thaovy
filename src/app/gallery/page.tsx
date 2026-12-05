@@ -7,9 +7,9 @@ import { photoAlbums } from "@/data/albums";
 import styles from "./gallery.module.css";
 
 export const metadata: Metadata = {
-  title: "Bộ ảnh đã chụp",
+  title: "Portfolio",
   description:
-    "Tuyển tập các bộ ảnh phim 35mm, ảnh đời sống và hành trình du lịch do Thảo Vy thực hiện.",
+    "Portfolio mẫu ảnh của Thảo Vy: editorial, áo dài – cổ phục và lifestyle ngoài trời.",
 };
 
 export default function GalleryPage() {
@@ -18,11 +18,11 @@ export default function GalleryPage() {
       <div className="container">
         <ScrollReveal className={styles.header}>
           <CuteBow className={styles.bow} />
-          <span className="eyebrow">Portfolio Nhiếp ảnh</span>
-          <h1 className={styles.title}>Các bộ ảnh đã chụp</h1>
+          <span className="eyebrow">Model Portfolio</span>
+          <h1 className={styles.title}>Các bộ ảnh của mình</h1>
           <p className={styles.lead}>
-            Mỗi bộ ảnh là một cuộn phim ghi lại ánh sáng, không gian và cảm xúc ở những nơi mình đã
-            đi qua. Nhấn vào từng album để xem trọn bộ ảnh và ghi chú máy ảnh.
+            Mỗi album là một concept mình từng làm mẫu — từ editorial tông trầm, áo dài – cổ phục
+            đến lifestyle ngoài trời. Nhấn vào từng album để xem trọn bộ ảnh.
           </p>
         </ScrollReveal>
 
@@ -42,17 +42,17 @@ export default function GalleryPage() {
                 </div>
 
                 <div className={styles.info}>
-                  <span className={styles.year}>{album.year}</span>
+                  <span className={styles.year}>{album.concept}</span>
                   <h2 className={styles.albumTitle}>{album.title}</h2>
                   <p className={styles.story}>{album.story}</p>
                   <div className={styles.meta}>
                     <span>
                       <MapPin size={14} />
-                      {album.location}
+                      {album.setting}
                     </span>
                     <span>
                       <Camera size={14} />
-                      {album.camera}
+                      {album.mood}
                     </span>
                     <span>{album.photos.length} khung hình</span>
                   </div>

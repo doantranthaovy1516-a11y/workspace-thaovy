@@ -70,7 +70,7 @@ export function PhotoLightbox({ photos }: PhotoLightboxProps) {
               <p className={styles.caption}>{photo.caption}</p>
               <span className={styles.camera}>
                 <Camera size={13} />
-                {photo.camera}
+                {photo.tag}
               </span>
             </figcaption>
           </motion.figure>
@@ -123,7 +123,7 @@ export function PhotoLightbox({ photos }: PhotoLightboxProps) {
                 <div>
                   <p className={styles.modalCaption}>{activePhoto.caption}</p>
                   <p className={styles.modalMeta}>
-                    {activePhoto.camera} · {(activeIndex ?? 0) + 1}/{photos.length}
+                    {activePhoto.tag} · {(activeIndex ?? 0) + 1}/{photos.length}
                   </p>
                 </div>
                 {photos.length > 1 && (

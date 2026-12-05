@@ -4,77 +4,200 @@ export interface PhotoItem {
   alt: string;
   caption: string;
   aspect: "portrait" | "landscape";
-  camera: string;
+  /** Nhãn ngắn hiển thị dưới ảnh, ví dụ concept hoặc trang phục */
+  tag: string;
 }
 
 export interface PhotoAlbum {
   slug: string;
   title: string;
   subtitle: string;
-  year: string;
-  location: string;
-  camera: string;
+  /** Nhóm concept, ví dụ "Editorial" */
+  concept: string;
+  /** Bối cảnh chụp (mô tả chung, không ghi địa chỉ cụ thể) */
+  setting: string;
+  /** Tông / phong cách chủ đạo của bộ ảnh */
+  mood: string;
   coverImage: string;
   story: string;
   photos: PhotoItem[];
 }
 
+const img = (name: string) => `/images/portfolio/${name}.jpg`;
+
 export const photoAlbums: PhotoAlbum[] = [
   {
-    slug: "nang-som-sai-gon",
-    title: "Nắng sớm Sài Gòn",
-    subtitle: "Một cuộn phim 35mm ghi lại ban công, tách cà phê và bóng lá buổi sáng.",
-    year: "2026",
-    location: "Quận 3, TP. Hồ Chí Minh",
-    camera: "Nikon FM2 · Kodak Portra 400",
-    coverImage: "/images/album-saigon-morning.jpg",
+    slug: "nhung-den-quat-ren",
+    title: "Nhung đen & quạt ren",
+    subtitle: "Sườn xám nhung đen, quạt ren và rèm nhung đỏ — một buổi chụp editorial tông trầm.",
+    concept: "Editorial",
+    setting: "Studio & hành lang gạch bông",
+    mood: "Low-key · Sang trọng",
+    coverImage: img("ed-01"),
     story:
-      "Bộ ảnh được thực hiện trong những buổi sáng cuối tuần yên ắng nhất — khi ánh nắng vừa kịp nghiêng qua tán cây, rọi lên mảng tường vôi cũ và mặt bàn gỗ mộc. Mỗi khung hình là một khoảng thở chậm giữa nhịp phố vội vàng.",
+      "Concept lấy cảm hứng từ vẻ đẹp cổ điển: tóc tết, sườn xám nhung đen và chiếc quạt ren che nửa khuôn mặt. Ánh sáng tối giản để thần thái và ánh mắt dẫn dắt khung hình.",
     photos: [
       {
-        id: "saigon-01",
-        src: "/images/album-saigon-morning.jpg",
-        alt: "Bàn cà phê buổi sáng trên ban công ngập nắng",
-        caption: "Bóng lá in trên tường vôi lúc 7 giờ 15 phút sáng.",
-        aspect: "landscape",
-        camera: "Nikon FM2 · 50mm f/1.8",
+        id: "ed-01",
+        src: img("ed-01"),
+        alt: "Thảo Vy mặc sườn xám nhung đen, giơ quạt ren bên khung cửa chớp",
+        caption: "Quạt ren, tóc tết và hành lang gạch bông.",
+        aspect: "portrait",
+        tag: "Editorial",
       },
       {
-        id: "saigon-02",
-        src: "/images/hero-portrait.jpg",
-        alt: "Chân dung bên khung cửa sổ ngập ánh sáng tự nhiên",
-        caption: "Tự chụp bên khung cửa sổ gỗ trước khi xuống phố.",
+        id: "ed-02",
+        src: img("ed-02"),
+        alt: "Cận mặt Thảo Vy, quạt ren che nửa khuôn mặt",
+        caption: "Nửa khuôn mặt sau lớp ren.",
         aspect: "portrait",
-        camera: "Nikon FM2 · 50mm f/1.4",
+        tag: "Beauty close-up",
+      },
+      {
+        id: "ed-03",
+        src: img("ed-03"),
+        alt: "Cận mặt Thảo Vy nhìn thẳng vào ống kính, bên cạnh quạt ren",
+        caption: "Ánh mắt nhìn thẳng — không cần nói nhiều.",
+        aspect: "portrait",
+        tag: "Beauty close-up",
+      },
+      {
+        id: "ed-04",
+        src: img("ed-04"),
+        alt: "Thảo Vy đứng sau tấm rèm nhung đỏ, ngước nhìn lên",
+        caption: "Sau tấm rèm nhung đỏ.",
+        aspect: "portrait",
+        tag: "Editorial",
+      },
+      {
+        id: "ed-05",
+        src: img("ed-05"),
+        alt: "Thảo Vy nép sau rèm nhung đỏ, nhìn về phía máy ảnh",
+        caption: "Một ánh nhìn hé lộ.",
+        aspect: "portrait",
+        tag: "Editorial",
       },
     ],
   },
   {
-    slug: "hoang-hon-bien-vang",
-    title: "Hoàng hôn biển vắng",
-    subtitle: "Sắc hổ phách và sương chiều trên bờ cát tĩnh lặng cuối mùa.",
-    year: "2026",
-    location: "Phú Yên, Việt Nam",
-    camera: "Medium Format · Cinestill 400D",
-    coverImage: "/images/album-coastal-dusk.jpg",
+    slug: "ao-dai-co-phuc",
+    title: "Áo dài & cổ phục",
+    subtitle: "Áo dài trắng, nón lá, cổ phục tím và yếm — những khung hình mang nét truyền thống.",
+    concept: "Truyền thống",
+    setting: "Studio & không gian cổ",
+    mood: "Áo dài · Cổ phục",
+    coverImage: img("td-01"),
     story:
-      "Chuyến đi một mình men theo những bãi biển vắng người. Không còn ánh nắng gắt của buổi trưa, chỉ còn mặt nước phản chiếu màu trời chuyển giao giữa hổ phách và xanh lam nhạt — dịu dàng và vô cùng bình yên.",
+      "Tuyển chọn từ các buổi chụp áo dài và cổ phục: từ khăn vấn, nón lá đến quạt tròn và chum nước. Đây cũng là kiểu concept mình sẵn sàng làm mẫu cho studio áo dài và kỷ yếu.",
     photos: [
       {
-        id: "coastal-01",
-        src: "/images/album-coastal-dusk.jpg",
-        alt: "Bờ biển trong sương chiều hoàng hôn với con thuyền xa xa",
-        caption: "Con thuyền nhỏ giữa khoảng lặng màu hổ phách lúc chiều tà.",
-        aspect: "landscape",
-        camera: "Medium Format · 80mm f/2.8",
+        id: "td-01",
+        src: img("td-01"),
+        alt: "Thảo Vy mặc áo dài trắng, đội khăn vấn, ngồi cạnh bình hoa ly",
+        caption: "Khăn vấn, áo dài trắng và bình hoa ly.",
+        aspect: "portrait",
+        tag: "Áo dài",
       },
       {
-        id: "coastal-02",
-        src: "/images/album-saigon-morning.jpg",
-        alt: "Góc sổ tay ghi chép sau chuyến đi biển",
-        caption: "Những trang ghi chú còn vương mùi gió biển vào sáng hôm sau.",
+        id: "td-02",
+        src: img("td-02"),
+        alt: "Thảo Vy mặc áo dài trắng, cầm nón lá trước cánh cửa gỗ chạm",
+        caption: "Nón lá trước cánh cửa gỗ chạm khắc.",
+        aspect: "portrait",
+        tag: "Áo dài",
+      },
+      {
+        id: "td-03",
+        src: img("td-03"),
+        alt: "Thảo Vy mặc cổ phục tím, tựa đầu bên miệng chum nước có hoa tím",
+        caption: "Cổ phục tím bên chum nước.",
+        aspect: "portrait",
+        tag: "Cổ phục",
+      },
+      {
+        id: "td-04",
+        src: img("td-04"),
+        alt: "Thảo Vy mặc yếm trắng, tóc tết, giơ quạt tròn dưới mái ngói",
+        caption: "Yếm trắng, quạt tròn và mái ngói đỏ.",
+        aspect: "portrait",
+        tag: "Cổ phục",
+      },
+      {
+        id: "td-05",
+        src: img("td-05"),
+        alt: "Thảo Vy mặc áo dài trắng quàng khăn rằn",
+        caption: "Áo dài trắng và khăn rằn.",
+        aspect: "portrait",
+        tag: "Áo dài",
+      },
+    ],
+  },
+  {
+    slug: "nang-va-gio",
+    title: "Nắng & gió",
+    subtitle: "Váy trắng giữa vườn, váy đỏ trên bậc gạch và váy xanh trước biển.",
+    concept: "Lifestyle · Ngoài trời",
+    setting: "Sân vườn, phố & biển",
+    mood: "Ánh sáng tự nhiên",
+    coverImage: img("ls-01"),
+    story:
+      "Những buổi chụp ngoài trời với ánh sáng tự nhiên — nơi mình thoải mái chuyển dáng theo gió, theo nắng và theo từng bối cảnh.",
+    photos: [
+      {
+        id: "ls-01",
+        src: img("ls-01"),
+        alt: "Thảo Vy mặc váy trắng ngồi trên lan can trước căn nhà kiểu cổ điển",
+        caption: "Lan can, cột cổ điển và bụi hoa trắng.",
         aspect: "landscape",
-        camera: "Nikon FM2 · 35mm f/2",
+        tag: "Lifestyle",
+      },
+      {
+        id: "ls-02",
+        src: img("ls-02"),
+        alt: "Chân dung Thảo Vy giữa khu vườn xanh",
+        caption: "Nắng xuyên qua tán lá.",
+        aspect: "portrait",
+        tag: "Chân dung",
+      },
+      {
+        id: "ls-03",
+        src: img("ls-03"),
+        alt: "Thảo Vy mặc váy ren trắng cầm bó hoa, đi giữa lối vườn",
+        caption: "Bó hoa trắng trên lối vườn.",
+        aspect: "landscape",
+        tag: "Lifestyle",
+      },
+      {
+        id: "ls-04",
+        src: img("ls-04"),
+        alt: "Thảo Vy mặc váy lụa đỏ rượu vang bước xuống bậc gạch",
+        caption: "Váy đỏ trên bậc gạch cũ.",
+        aspect: "portrait",
+        tag: "Fashion",
+      },
+      {
+        id: "ls-05",
+        src: img("ls-05"),
+        alt: "Thảo Vy mặc đầm màu be, tựa lan can trước bức tường cũ",
+        caption: "Đầm be và bức tường loang màu thời gian.",
+        aspect: "portrait",
+        tag: "Street",
+      },
+      {
+        id: "ls-06",
+        src: img("ls-06"),
+        alt: "Thảo Vy mặc váy xanh đứng trên ghềnh đá cạnh biển",
+        caption: "Váy xanh bay trong gió biển.",
+        aspect: "portrait",
+        tag: "Lifestyle",
+      },
+      {
+        id: "ls-07",
+        src: img("ls-07"),
+        alt: "Thảo Vy mặc váy xanh quay lưng về phía sóng biển",
+        caption: "Quay lưng về phía sóng.",
+        aspect: "portrait",
+        tag: "Lifestyle",
       },
     ],
   },

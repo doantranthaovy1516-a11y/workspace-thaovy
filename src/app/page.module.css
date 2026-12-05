@@ -151,6 +151,8 @@
 
 .portraitImage {
   object-fit: cover;
+  /* ảnh chân dung: giữ phần đầu/khuôn mặt khi cắt khung ngang */
+  object-position: center 22%;
 }
 
 .polaroidFooter {
@@ -750,6 +752,8 @@
 
 .albumImage {
   object-fit: cover;
+  /* ảnh chân dung: giữ phần đầu/khuôn mặt khi cắt khung ngang */
+  object-position: center 22%;
   transition: transform 520ms var(--ease-smooth);
 }
 

@@ -65,8 +65,8 @@ export default function HomePage() {
               <div className={styles.mainPolaroid}>
                 <div className={styles.portraitFrame}>
                   <Image
-                    src="/images/hero-portrait.jpg"
-                    alt={`Chân dung thương hiệu cá nhân ${siteConfig.fullName}`}
+                    src="/images/portfolio/ls-02.jpg"
+                    alt={`Chân dung ${siteConfig.fullName} giữa khu vườn xanh`}
                     fill
                     priority
                     sizes="(max-width: 900px) 100vw, 44vw"
@@ -75,23 +75,23 @@ export default function HomePage() {
                 </div>
                 <div className={styles.polaroidFooter}>
                   <span className={`handwritten ${styles.polaroidScript}`}>
-                    {siteConfig.brandName} · golden hour
+                    {siteConfig.brandName} · garden light
                   </span>
-                  <span className={styles.polaroidMeta}>35mm film</span>
+                  <span className={styles.polaroidMeta}>model portfolio</span>
                 </div>
               </div>
 
               <div className={styles.miniPolaroid}>
                 <div className={styles.miniPhotoWrap}>
                   <Image
-                    src="/images/album-saigon-morning.jpg"
-                    alt="Khoảnh khắc cà phê sáng trên ban công"
+                    src="/images/portfolio/ed-03.jpg"
+                    alt="Cận mặt Thảo Vy bên chiếc quạt ren"
                     fill
                     sizes="180px"
                     className={styles.portraitImage}
                   />
                 </div>
-                <span className={`handwritten ${styles.miniCaption}`}>slow mornings</span>
+                <span className={`handwritten ${styles.miniCaption}`}>editorial mood</span>
               </div>
             </div>
           </ScrollReveal>
@@ -115,7 +115,7 @@ export default function HomePage() {
                   </div>
                   <div className={styles.windowPhotoWrap}>
                     <Image
-                      src="/images/hero-portrait.jpg"
+                      src="/images/portfolio/ed-01.jpg"
                       alt={siteConfig.fullName}
                       fill
                       sizes="(max-width: 820px) 100vw, 340px"
@@ -331,7 +331,7 @@ export default function HomePage() {
                   </div>
                   <div className={styles.albumBody}>
                     <div className={styles.albumMeta}>
-                      <span>{album.location}</span>
+                      <span>{album.setting}</span>
                       <span>·</span>
                       <span>{album.photos.length} ảnh</span>
                     </div>
@@ -339,7 +339,7 @@ export default function HomePage() {
                     <p className={styles.albumSubtitle}>{album.subtitle}</p>
                     <span className={styles.albumCamera}>
                       <Camera size={14} />
-                      {album.camera}
+                      {album.mood}
                     </span>
                   </div>
                 </Link>

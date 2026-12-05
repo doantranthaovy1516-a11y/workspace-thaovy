@@ -43,17 +43,17 @@ export default async function AlbumDetailPage({ params }: AlbumDetailProps) {
         </Link>
 
         <header className={styles.albumDetailHeader}>
-          <span className="eyebrow">Bộ ảnh · {album.year}</span>
+          <span className="eyebrow">Concept · {album.concept}</span>
           <h1 className={styles.title}>{album.title}</h1>
           <p className={styles.lead}>{album.story}</p>
           <div className={styles.meta}>
             <span>
               <MapPin size={14} />
-              {album.location}
+              {album.setting}
             </span>
             <span>
               <Camera size={14} />
-              {album.camera}
+              {album.mood}
             </span>
           </div>
         </header>
