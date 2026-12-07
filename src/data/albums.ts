@@ -34,10 +34,8 @@ const photo = (
 ): PhotoItem => ({ id: `img-${key}`, src: img(key), alt, caption, aspect, tag });
 
 /*
- * Mỗi concept hiển thị 2–3 ảnh tiêu biểu. Ảnh còn lại của từng buổi chụp vẫn nằm trong
- * public/images/portfolio để thêm lại khi cần (ví dụ 3489, 3557, 3779, 5496, 5472, 6761,
- * 6767, 6365, 6363, 7551, 7553, 3648, 1558, 8268, 5510...).
- * Chưa đăng: áo dài khăn rằn (mới có 1 tấm: 8626).
+ * Mỗi album = một buổi chụp / một concept, hiển thị đầy đủ ảnh đang có.
+ * Chưa đăng: áo dài khăn rằn (8626) — theo ý Vy không đưa vào.
  */
 export const photoAlbums: PhotoAlbum[] = [
   {
@@ -140,6 +138,27 @@ export const photoAlbums: PhotoAlbum[] = [
         "Áo dài",
         "portrait"
       ),
+      photo(
+        3489,
+        "Chân dung Thảo Vy mặc áo dài tím, nhìn về phía máy ảnh",
+        "Chân dung với khuyên tai ngọc.",
+        "Chân dung",
+        "portrait"
+      ),
+      photo(
+        3557,
+        "Thảo Vy mặc áo dài tím ngồi tựa bình gốm trong nhà cổ",
+        "Tựa bình gốm trong nhà cổ.",
+        "Áo dài",
+        "portrait"
+      ),
+      photo(
+        3779,
+        "Thảo Vy mặc áo dài tím, tựa đầu bên miệng chum nước có hoa tím",
+        "Bên chum nước hoa tím.",
+        "Áo dài",
+        "portrait"
+      ),
     ],
   },
   {
@@ -208,6 +227,13 @@ export const photoAlbums: PhotoAlbum[] = [
         "Street style",
         "portrait"
       ),
+      photo(
+        8268,
+        "Thảo Vy nằm trên cỏ, nhắm mắt, ảnh chụp từ trên xuống",
+        "Nằm trên cỏ — góc chụp từ trên xuống.",
+        "Editorial",
+        "portrait"
+      ),
     ],
   },
   {
@@ -239,6 +265,20 @@ export const photoAlbums: PhotoAlbum[] = [
         5471,
         "Thảo Vy đứng sau tấm rèm nhung đỏ, ngước nhìn lên",
         "Sau tấm rèm nhung đỏ.",
+        "Editorial",
+        "portrait"
+      ),
+      photo(
+        5496,
+        "Cận mặt Thảo Vy, quạt ren che nửa khuôn mặt",
+        "Nửa khuôn mặt sau lớp ren.",
+        "Beauty close-up",
+        "portrait"
+      ),
+      photo(
+        5472,
+        "Thảo Vy nép sau rèm nhung đỏ, nhìn về phía máy ảnh",
+        "Một ánh nhìn hé lộ.",
         "Editorial",
         "portrait"
       ),
@@ -276,6 +316,20 @@ export const photoAlbums: PhotoAlbum[] = [
         "Glam",
         "portrait"
       ),
+      photo(
+        3648,
+        "Thảo Vy mặc đầm nâu quay lưng, tựa lan can trắng nhìn ra ngoài",
+        "Lan can trắng lúc chạng vạng.",
+        "Fashion",
+        "portrait"
+      ),
+      photo(
+        1558,
+        "Thảo Vy mặc đầm nâu, một tay vịn cầu thang gỗ, nhìn xuống",
+        "Tay vịn cầu thang gỗ.",
+        "Glam",
+        "portrait"
+      ),
     ],
   },
   {
@@ -307,6 +361,20 @@ export const photoAlbums: PhotoAlbum[] = [
         7552,
         "Thảo Vy mặc váy halter trắng, tựa tay lên lan can vàng, nghiêng đầu mỉm cười",
         "Tựa lan can vàng nắng.",
+        "Lifestyle",
+        "portrait"
+      ),
+      photo(
+        7551,
+        "Thảo Vy mặc váy trắng ngồi trên lan can trước căn nhà kiểu cổ điển",
+        "Lan can, cột cổ điển và bụi hoa trắng.",
+        "Lifestyle",
+        "landscape"
+      ),
+      photo(
+        7553,
+        "Thảo Vy mặc váy trắng ngồi tựa lan can, ngửa mặt đón nắng",
+        "Đón nắng bên lan can.",
         "Lifestyle",
         "portrait"
       ),
@@ -344,6 +412,20 @@ export const photoAlbums: PhotoAlbum[] = [
         "Cổ phục",
         "portrait"
       ),
+      photo(
+        6761,
+        "Thảo Vy mặc yếm trắng ngồi bên hoa, nhìn xuống",
+        "Bên những bông hoa vàng.",
+        "Cổ phục",
+        "portrait"
+      ),
+      photo(
+        6767,
+        "Thảo Vy mặc yếm trắng và váy đỏ, ngồi bên cối đá",
+        "Nghỉ chân bên cối đá.",
+        "Cổ phục",
+        "portrait"
+      ),
     ],
   },
   {
@@ -378,6 +460,13 @@ export const photoAlbums: PhotoAlbum[] = [
         "Áo dài",
         "portrait"
       ),
+      photo(
+        5510,
+        "Cận mặt Thảo Vy bên vành nón lá",
+        "Cận mặt bên vành nón.",
+        "Beauty close-up",
+        "portrait"
+      ),
     ],
   },
   {
@@ -409,6 +498,20 @@ export const photoAlbums: PhotoAlbum[] = [
         6373,
         "Thảo Vy mặc váy trắng ngồi cạnh đài phun nước",
         "Bên đài phun nước.",
+        "Bridal",
+        "landscape"
+      ),
+      photo(
+        6365,
+        "Thảo Vy mặc váy cưới ren trắng, trùm voan, ngồi trên lối đá",
+        "Dưới lớp voan mỏng.",
+        "Bridal",
+        "portrait"
+      ),
+      photo(
+        6363,
+        "Thảo Vy mặc váy ren trắng cầm bó hoa, đi giữa lối vườn",
+        "Bó hoa trắng trên lối vườn.",
         "Bridal",
         "landscape"
       ),
