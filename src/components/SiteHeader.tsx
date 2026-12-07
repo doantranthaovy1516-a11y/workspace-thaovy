@@ -42,7 +42,12 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a href={`mailto:${siteConfig.email}`} className={styles.contactLink}>
+        <a
+          href={siteConfig.contact.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.contactLink}
+        >
           <Mail size={14} />
           <span>Liên hệ</span>
         </a>
@@ -81,12 +86,14 @@ export function SiteHeader() {
                 </Link>
               ))}
               <a
-                href={`mailto:${siteConfig.email}`}
+                href={siteConfig.contact.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={styles.mobileContact}
                 onClick={() => setMenuOpen(false)}
               >
                 <Mail size={15} />
-                {siteConfig.email}
+                {siteConfig.contact.label}
               </a>
             </div>
           </motion.nav>

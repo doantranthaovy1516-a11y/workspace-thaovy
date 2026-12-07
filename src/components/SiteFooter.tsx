@@ -16,9 +16,14 @@ export function SiteFooter() {
               <MapPin size={15} />
               {siteConfig.location}
             </span>
-            <a href={`mailto:${siteConfig.email}`} className={styles.metaItem}>
+            <a
+              href={siteConfig.contact.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.metaItem}
+            >
               <Mail size={15} />
-              {siteConfig.email}
+              {siteConfig.contact.label}
             </a>
           </div>
         </div>

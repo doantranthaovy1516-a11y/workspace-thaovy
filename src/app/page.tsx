@@ -276,7 +276,9 @@ export default function HomePage() {
 
             <StaggerItem>
               <a
-                href={`mailto:${siteConfig.email}`}
+                href={siteConfig.contact.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`${styles.socialCard} ${styles.socialCollab}`}
               >
                 <div className={styles.socialTop}>
@@ -285,10 +287,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h3 className={styles.socialName}>Hợp tác công việc</h3>
-                  <p className={styles.socialHandle}>{siteConfig.email}</p>
+                  <p className={styles.socialHandle}>{siteConfig.contact.label}</p>
                 </div>
                 <p className={styles.socialDesc}>
-                  Gửi lời nhắn cho các dự án chụp ảnh, quảng bá thương hiệu hoặc sáng tạo nội dung.
+                  Nhắn cho mình về concept, lịch chụp hoặc lookbook cho thương hiệu của bạn.
                 </p>
               </a>
             </StaggerItem>
@@ -410,7 +412,13 @@ export default function HomePage() {
                 trao đổi concept và lịch chụp nhé.
               </p>
               <div className={styles.bannerActions}>
-                <a href={`mailto:${siteConfig.email}`} className="btn-light" id="banner-cta-email">
+                <a
+                  href={siteConfig.contact.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-light"
+                  id="banner-cta-contact"
+                >
                   <Mail size={16} />
                   Gửi tin nhắn cho {siteConfig.nickname}
                 </a>

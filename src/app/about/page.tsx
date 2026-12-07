@@ -47,9 +47,14 @@ export default function AboutPage() {
               </div>
 
               <div className={styles.ctaRow}>
-                <a href={`mailto:${siteConfig.email}`} className="btn-primary">
+                <a
+                  href={siteConfig.contact.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
                   <Mail size={16} />
-                  Gửi email hợp tác
+                  Nhắn tin hợp tác
                 </a>
               </div>
             </div>
