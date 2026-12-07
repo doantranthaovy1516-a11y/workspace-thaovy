@@ -65,7 +65,7 @@ export default function HomePage() {
               <div className={styles.mainPolaroid}>
                 <div className={styles.portraitFrame}>
                   <Image
-                    src="/images/portfolio/ls-02.jpg"
+                    src="/images/portfolio/img-2517.jpg"
                     alt={`Chân dung ${siteConfig.fullName} giữa khu vườn xanh`}
                     fill
                     priority
@@ -84,7 +84,7 @@ export default function HomePage() {
               <div className={styles.miniPolaroid}>
                 <div className={styles.miniPhotoWrap}>
                   <Image
-                    src="/images/portfolio/ed-03.jpg"
+                    src="/images/portfolio/img-5497.jpg"
                     alt="Cận mặt Thảo Vy bên chiếc quạt ren"
                     fill
                     sizes="180px"
@@ -115,7 +115,7 @@ export default function HomePage() {
                   </div>
                   <div className={styles.windowPhotoWrap}>
                     <Image
-                      src="/images/portfolio/ed-01.jpg"
+                      src="/images/portfolio/img-5506.jpg"
                       alt={siteConfig.fullName}
                       fill
                       sizes="(max-width: 820px) 100vw, 340px"
@@ -313,7 +313,7 @@ export default function HomePage() {
           </ScrollReveal>
 
           <StaggerGroup className={styles.albumGrid} stagger={0.12}>
-            {photoAlbums.map((album, index) => (
+            {photoAlbums.slice(0, 4).map((album, index) => (
               <StaggerItem key={album.slug}>
                 <Link
                   href={`/gallery/${album.slug}`}
