@@ -158,6 +158,56 @@ h4 {
   line-height: 1.15;
 }
 
+/* Tên "Thảo Vy" bằng Chopin Script (xem components/ChopinName.tsx) */
+.chopin {
+  font-family: var(--font-chopin), var(--font-pinyon), cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--accent-cherry);
+  line-height: 1.2;
+  word-spacing: 0.08em;
+}
+
+/* Chopin Script thiếu chữ "ả": vẽ dấu hỏi nét mảnh (SVG) đặt lên trên chữ "a".
+   Số đo theo font: hộp chữ cao 0.93em trên đường chân chữ, đầu chữ "a" cao 0.312em
+   → đỉnh chữ "a" cách mép trên hộp ~0.62em; dấu cao 0.17em đặt cách đỉnh chữ ~0.07em. */
+.chopin-hoi {
+  position: relative;
+}
+
+.chopin-hoi::after {
+  content: "";
+  position: absolute;
+  left: 0.26em;
+  top: 0.34em;
+  width: 0.14em;
+  height: 0.2em;
+  transform: translateX(-50%);
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 17'%3E%3Cpath d='M2 5.2C1.6 2 5.4 0.6 8.2 1.6c3 1.1 2.6 4.8-0.6 6.1-1.6 0.7-2.3 1.6-2.1 3.3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 17'%3E%3Cpath d='M2 5.2C1.6 2 5.4 0.6 8.2 1.6c3 1.1 2.6 4.8-0.6 6.1-1.6 0.7-2.3 1.6-2.1 3.3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Bản hiển thị không có dấu chỉ để nhìn; khi bôi đen để copy sẽ lấy bản chữ thật có dấu */
+.chopin > [aria-hidden="true"] {
+  user-select: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Bouncy Soft Pill Buttons */
 .btn-primary {
   display: inline-flex;

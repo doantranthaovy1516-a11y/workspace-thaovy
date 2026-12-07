@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { CuteHeart } from "@/components/MotionPrimitives";
+import { ChopinName } from "@/components/ChopinName";
 import { siteConfig } from "@/config/site";
 import styles from "./SiteFooter.module.css";
 
@@ -9,7 +10,9 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brandCol}>
-          <p className={`signature ${styles.brandName}`}>{siteConfig.brandName}</p>
+          <p className={styles.brandName}>
+            <ChopinName text={siteConfig.brandName} />
+          </p>
           <p className={styles.tagline}>{siteConfig.tagline}</p>
           <div className={styles.metaList}>
             <span className={styles.metaItem}>

@@ -34,11 +34,8 @@
   /* chữ copperplate nét mảnh kiểu "beauty and brains"; chừa chỗ cho dấu hỏi và nét móc */
   padding: 0.12em 0.1em 0.1em 0;
   margin-left: -0.04em;
-  font-family: var(--font-pinyon), var(--font-signature);
-  font-weight: 400;
   font-size: clamp(4.4rem, 9.5vw, 7rem);
   line-height: 1.1;
-  color: var(--accent-cherry);
 }
 
 .heroHeadline {
@@ -172,6 +169,10 @@
 .polaroidScript {
   font-size: 1.2rem;
   color: var(--accent-cherry);
+}
+
+.polaroidName {
+  font-size: 1.35em;
 }
 
 .polaroidMeta {

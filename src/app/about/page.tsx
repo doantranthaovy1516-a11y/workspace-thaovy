@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { CuteBow, ScrollReveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { ChopinName } from "@/components/ChopinName";
 import { siteConfig } from "@/config/site";
 import styles from "./about.module.css";
 
@@ -28,7 +29,8 @@ export default function AboutPage() {
                 />
               </div>
               <p className={`handwritten ${styles.portraitCaption}`}>
-                {siteConfig.brandName} · {siteConfig.location}
+                <ChopinName text={siteConfig.brandName} className={styles.captionName} /> ·{" "}
+                {siteConfig.location}
               </p>
             </div>
 

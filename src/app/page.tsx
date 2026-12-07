@@ -9,6 +9,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/MotionPrimitives";
+import { ChopinName } from "@/components/ChopinName";
 import { siteConfig } from "@/config/site";
 import { photoAlbums } from "@/data/albums";
 import { formatVietnameseDate, getAllBlogPosts } from "@/lib/blog";
@@ -25,7 +26,7 @@ export default function HomePage() {
           <ScrollReveal className={styles.heroCopy} distance={20}>
             <span className={`handwritten ${styles.heroScript}`}>{siteConfig.heroGreeting}</span>
             <h1 className={styles.heroTitle}>
-              <span className={styles.heroName}>{siteConfig.heroName}</span>
+              <ChopinName text={siteConfig.heroName} className={styles.heroName} />
               <span className={styles.heroHeadline}>{siteConfig.heroHeadline}</span>
             </h1>
             <p className={styles.heroSummary}>{siteConfig.heroSummary}</p>
@@ -75,7 +76,8 @@ export default function HomePage() {
                 </div>
                 <div className={styles.polaroidFooter}>
                   <span className={`handwritten ${styles.polaroidScript}`}>
-                    {siteConfig.brandName} · garden light
+                    <ChopinName text={siteConfig.brandName} className={styles.polaroidName} /> ·
+                    garden light
                   </span>
                   <span className={styles.polaroidMeta}>model portfolio</span>
                 </div>

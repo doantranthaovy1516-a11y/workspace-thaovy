@@ -8,6 +8,7 @@ import {
   Pinyon_Script,
   Playfair_Display,
 } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -56,7 +57,7 @@ const corinthia = Corinthia({
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
   subsets: ["latin", "vietnamese"],
-  weight: "900",
+  weight: "700",
   display: "swap",
 });
 
@@ -65,6 +66,14 @@ const pinyonScript = Pinyon_Script({
   variable: "--font-pinyon",
   subsets: ["latin", "vietnamese"],
   weight: "400",
+  display: "swap",
+});
+
+// "Thảo Vy" ở mọi chỗ trừ logo header: Chopin Script (1001Fonts, dùng thương mại miễn phí,
+// không được sửa file font — giấy phép ở src/fonts/ChopinScript-LICENSE.txt)
+const chopinScript = localFont({
+  src: "../fonts/ChopinScript.ttf",
+  variable: "--font-chopin",
   display: "swap",
 });
 
@@ -86,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${playfairDisplay.variable} ${pinyonScript.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${playfairDisplay.variable} ${pinyonScript.variable} ${chopinScript.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}

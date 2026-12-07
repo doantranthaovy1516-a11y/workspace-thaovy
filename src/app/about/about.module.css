@@ -42,6 +42,10 @@
   color: var(--accent-cherry);
 }
 
+.captionName {
+  font-size: 1.35em;
+}
+
 .bow {
   color: var(--accent-rose);
 }
