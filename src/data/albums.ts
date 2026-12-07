@@ -23,58 +23,29 @@ export interface PhotoAlbum {
   photos: PhotoItem[];
 }
 
-const img = (num: number) => `/images/portfolio/img-${num}.jpg`;
+const img = (key: number | string) => `/images/portfolio/img-${key}.jpg`;
 
 const photo = (
-  num: number,
+  key: number | string,
   alt: string,
   caption: string,
   tag: string,
   aspect: PhotoItem["aspect"]
-): PhotoItem => ({ id: `img-${num}`, src: img(num), alt, caption, aspect, tag });
+): PhotoItem => ({ id: `img-${key}`, src: img(key), alt, caption, aspect, tag });
 
+/*
+ * Mỗi album = một buổi chụp (cùng trang phục, cùng bối cảnh), tối thiểu 5 tấm.
+ * Các bộ chưa đủ 5 tấm chưa được đưa lên trang — chờ bổ sung ảnh:
+ *   - Street style corset nâu: 8265, 8266, 8267, 8268 (cần thêm 1)
+ *   - Nón lá & áo bà ba trắng: 5509, 5510, 5513, 5515 (cần thêm 1)
+ *   - Váy lụa đỏ: 2603, 2606, 2620 (cần thêm 2)
+ *   - Corset đen: 5633, 6323, 3879 (cần thêm 2)
+ *   - Khăn vấn & áo dài trắng (studio): 9626, 9636, 9638 (cần thêm 2)
+ *   - Biển · váy xanh: 8363, 8377 (+ 8339 bản gốc > 10MB) (cần thêm 2–3)
+ *   - Áo dài khăn rằn: 8626 (cần thêm 4)
+ *   - Biển hoàng hôn · đầm đen: 8340 (cần thêm 4)
+ */
 export const photoAlbums: PhotoAlbum[] = [
-  {
-    slug: "street-corset-nau",
-    title: "Street style · Corset nâu",
-    subtitle: "Corset nâu, chân váy xếp ly, kính râm và bãi cỏ rộng — năng lượng tự do, cá tính.",
-    concept: "Street style",
-    setting: "Ngoài trời · bãi cỏ",
-    mood: "Cá tính · Năng động",
-    coverImage: img(8266),
-    story:
-      "Concept street style đúng chất mình nhất: outfit mạnh, dáng tự do, không gò bó trong một kiểu pose. Trời âm u nên tông ảnh trầm, làm nổi màu nâu của trang phục.",
-    photos: [
-      photo(
-        8266,
-        "Thảo Vy mặc corset nâu, đeo kính râm, tay vuốt tóc trên bãi cỏ",
-        "Kính râm và corset nâu.",
-        "Street style",
-        "portrait"
-      ),
-      photo(
-        8267,
-        "Thảo Vy mặc corset nâu và chân váy xếp ly, đứng giữa bãi cỏ",
-        "Dáng đứng tự do giữa bãi cỏ.",
-        "Street style",
-        "portrait"
-      ),
-      photo(
-        8265,
-        "Thảo Vy toàn thân trên bãi cỏ rộng, mặc chân váy xếp ly và bốt trắng",
-        "Toàn thân, bốt trắng và khoảng trời rộng.",
-        "Street style",
-        "portrait"
-      ),
-      photo(
-        8268,
-        "Thảo Vy nằm trên cỏ, nhắm mắt, ảnh chụp từ trên xuống",
-        "Nằm trên cỏ — góc chụp từ trên xuống.",
-        "Editorial",
-        "portrait"
-      ),
-    ],
-  },
   {
     slug: "nhung-den-quat-ren",
     title: "Nhung đen & quạt ren",
@@ -124,77 +95,98 @@ export const photoAlbums: PhotoAlbum[] = [
     ],
   },
   {
-    slug: "corset-den",
-    title: "Corset đen",
-    subtitle: "Đầm corset đen trong căn phòng cổ điển và giữa khu vườn xanh.",
-    concept: "Glam · Editorial",
-    setting: "Trong nhà & sân vườn",
-    mood: "Quyến rũ · Sang trọng",
-    coverImage: img(5633),
+    slug: "dam-nau-ban-cong",
+    title: "Đầm nâu & ban công cũ",
+    subtitle: "Đầm halter nâu ôm dáng, ánh đèn vàng và ban công nhà cũ lúc chạng vạng.",
+    concept: "Fashion · Glam",
+    setting: "Cầu thang & ban công nhà cũ",
+    mood: "Ấm · Quyến rũ",
+    coverImage: img(3650),
     story:
-      "Một bộ đầm corset đen, hai bối cảnh: căn phòng ấm ánh đèn và lối đi lát đá giữa vườn. Tông đen làm nổi thần thái và đường nét.",
+      "Một chiếc đầm halter nâu, hai góc nhà: cầu thang dưới ngọn đèn tường và ban công lan can trắng lúc trời chạng vạng. Bộ ảnh tập trung vào phom dáng và những cái ngoái nhìn qua vai.",
     photos: [
       photo(
-        5633,
-        "Thảo Vy mặc đầm corset đen, ngồi trong căn phòng cổ điển",
-        "Corset đen và ánh đèn vàng trong phòng.",
+        3650,
+        "Thảo Vy mặc đầm halter nâu, đứng bên lan can ban công, ngoái nhìn qua vai",
+        "Ngoái nhìn qua vai ở ban công.",
+        "Fashion",
+        "portrait"
+      ),
+      photo(
+        3648,
+        "Thảo Vy mặc đầm nâu quay lưng, tựa lan can trắng nhìn ra ngoài",
+        "Lan can trắng lúc chạng vạng.",
+        "Fashion",
+        "portrait"
+      ),
+      photo(
+        3651,
+        "Thảo Vy mặc đầm nâu tựa lan can trước bức tường cũ, ngửa mặt",
+        "Bức tường loang màu thời gian.",
+        "Editorial",
+        "portrait"
+      ),
+      photo(
+        1557,
+        "Thảo Vy mặc đầm halter nâu đứng ở chân cầu thang dưới ngọn đèn tường",
+        "Dưới ngọn đèn tường.",
         "Glam",
         "portrait"
       ),
       photo(
-        6323,
-        "Thảo Vy mặc đầm corset đen, tựa lan can đá trong vườn, tay che miệng cười",
-        "Nụ cười bên lan can đá.",
+        1558,
+        "Thảo Vy mặc đầm nâu, một tay vịn cầu thang gỗ, nhìn xuống",
+        "Tay vịn cầu thang gỗ.",
         "Glam",
-        "landscape"
-      ),
-      photo(
-        3879,
-        "Thảo Vy mặc đầm đen dài đứng trên lối đi lát đá giữa vườn",
-        "Lối đá giữa khu vườn xanh.",
-        "Editorial",
         "portrait"
       ),
     ],
   },
   {
-    slug: "vay-cuoi-voan",
-    title: "Váy cưới & voan",
-    subtitle: "Váy ren trắng, khăn voan dài và bó hoa trắng giữa khu vườn.",
-    concept: "Bridal",
-    setting: "Sân vườn",
-    mood: "Trong trẻo · Lãng mạn",
-    coverImage: img(6369),
+    slug: "vay-trang-biet-thu",
+    title: "Váy trắng & biệt thự nắng",
+    subtitle: "Váy halter trắng, lan can vàng nắng và cánh cửa gỗ vòm cổ điển.",
+    concept: "Lifestyle · Editorial",
+    setting: "Biệt thự cổ điển & sân vườn",
+    mood: "Trong trẻo · Ánh sáng tự nhiên",
+    coverImage: img(7550),
     story:
-      "Concept váy cưới nhẹ nhàng: ren trắng, voan dài chạm đất và bó hoa trắng. Phù hợp để tham khảo cho các studio ảnh cưới hoặc thương hiệu váy cưới cần mẫu.",
+      "Buổi chụp ngoài trời với ánh nắng trưa: tường vàng, lan can con tiện, cột La Mã và một cánh cửa gỗ vòm đã cũ. Váy trắng giữ cho cả bộ ảnh nhẹ và sáng.",
     photos: [
       photo(
-        6369,
-        "Thảo Vy mặc váy cưới, voan dài, quay lưng đi giữa lối vườn",
-        "Voan dài chạm đất trên lối vườn.",
-        "Bridal",
+        7552,
+        "Thảo Vy mặc váy halter trắng, tựa tay lên lan can vàng, nghiêng đầu mỉm cười",
+        "Tựa lan can vàng nắng.",
+        "Lifestyle",
         "portrait"
       ),
       photo(
-        6365,
-        "Thảo Vy mặc váy cưới ren trắng, trùm voan, ngồi trên lối đá",
-        "Dưới lớp voan mỏng.",
-        "Bridal",
+        7551,
+        "Thảo Vy mặc váy trắng ngồi trên lan can trước căn nhà kiểu cổ điển",
+        "Lan can, cột cổ điển và bụi hoa trắng.",
+        "Lifestyle",
+        "landscape"
+      ),
+      photo(
+        7550,
+        "Thảo Vy mặc váy trắng ngồi ghế trong suốt trước cánh cửa gỗ vòm",
+        "Trước cánh cửa gỗ vòm.",
+        "Editorial",
         "portrait"
       ),
       photo(
-        6373,
-        "Thảo Vy mặc váy trắng ngồi cạnh đài phun nước",
-        "Bên đài phun nước.",
-        "Bridal",
-        "landscape"
+        7553,
+        "Thảo Vy mặc váy trắng ngồi tựa lan can, ngửa mặt đón nắng",
+        "Đón nắng bên lan can.",
+        "Lifestyle",
+        "portrait"
       ),
       photo(
-        6363,
-        "Thảo Vy mặc váy ren trắng cầm bó hoa, đi giữa lối vườn",
-        "Bó hoa trắng trên lối vườn.",
-        "Bridal",
-        "landscape"
+        2517,
+        "Chân dung Thảo Vy giữa khu vườn xanh",
+        "Nắng xuyên qua tán lá.",
+        "Chân dung",
+        "portrait"
       ),
     ],
   },
@@ -254,68 +246,6 @@ export const photoAlbums: PhotoAlbum[] = [
     ],
   },
   {
-    slug: "ao-dai-trang",
-    title: "Áo dài trắng",
-    subtitle: "Khăn vấn, nón lá và quạt gỗ — áo dài trắng qua nhiều cách tạo dáng.",
-    concept: "Truyền thống",
-    setting: "Studio & cửa gỗ chạm",
-    mood: "Áo dài · Khăn vấn · Nón lá",
-    coverImage: img(9626),
-    story:
-      "Tuyển chọn từ các buổi chụp áo dài trắng: khăn vấn cùng bình hoa ly, nón lá trước cánh cửa gỗ chạm khắc. Đây là kiểu concept mình sẵn sàng làm mẫu cho studio áo dài và kỷ yếu.",
-    photos: [
-      photo(
-        9626,
-        "Thảo Vy mặc áo dài trắng, đội khăn vấn, ngồi cạnh bình hoa ly",
-        "Khăn vấn và bình hoa ly.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
-        9638,
-        "Thảo Vy mặc áo dài trắng, đội khăn vấn, che nửa mặt bằng quạt gỗ",
-        "Quạt gỗ che nửa khuôn mặt.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
-        9636,
-        "Thảo Vy mặc áo dài trắng, tựa đầu trên bàn gỗ cạnh bình sứ",
-        "Tựa đầu bên bình sứ.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
-        5509,
-        "Thảo Vy mặc áo dài trắng, cầm nón lá trước cánh cửa gỗ chạm",
-        "Nón lá trước cánh cửa gỗ chạm khắc.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
-        5513,
-        "Thảo Vy mặc áo dài trắng, đội nón lá, tóc tết dài",
-        "Tóc tết dài và nón lá.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
-        5510,
-        "Cận mặt Thảo Vy bên vành nón lá",
-        "Cận mặt bên vành nón.",
-        "Beauty close-up",
-        "portrait"
-      ),
-      photo(
-        8626,
-        "Thảo Vy mặc áo dài trắng quàng khăn rằn",
-        "Áo dài trắng và khăn rằn.",
-        "Áo dài",
-        "portrait"
-      ),
-    ],
-  },
-  {
     slug: "yem-quat-tron",
     title: "Yếm & quạt tròn",
     subtitle: "Yếm trắng, váy đỏ, tóc tết và quạt tròn dưới mái ngói.",
@@ -364,71 +294,50 @@ export const photoAlbums: PhotoAlbum[] = [
     ],
   },
   {
-    slug: "nang-va-gio",
-    title: "Nắng & gió",
-    subtitle: "Váy trắng bên biệt thự, váy đỏ trên bậc gạch và váy xanh trước biển.",
-    concept: "Lifestyle · Ngoài trời",
-    setting: "Sân vườn, phố & biển",
-    mood: "Ánh sáng tự nhiên",
-    coverImage: img(7551),
+    slug: "vay-cuoi-voan",
+    title: "Váy cưới & voan",
+    subtitle: "Váy ren trắng, khăn voan dài và bó hoa trắng giữa khu vườn.",
+    concept: "Bridal",
+    setting: "Sân vườn",
+    mood: "Trong trẻo · Lãng mạn",
+    coverImage: img(6369),
     story:
-      "Những buổi chụp ngoài trời với ánh sáng tự nhiên — nơi mình thoải mái chuyển dáng theo gió, theo nắng và theo từng bối cảnh.",
+      "Concept váy cưới nhẹ nhàng: ren trắng, voan dài chạm đất và bó hoa trắng. Phù hợp để tham khảo cho các studio ảnh cưới hoặc thương hiệu váy cưới cần mẫu.",
     photos: [
       photo(
-        7551,
-        "Thảo Vy mặc váy trắng ngồi trên lan can trước căn nhà kiểu cổ điển",
-        "Lan can, cột cổ điển và bụi hoa trắng.",
-        "Lifestyle",
+        6369,
+        "Thảo Vy mặc váy cưới, voan dài, quay lưng đi giữa lối vườn",
+        "Voan dài chạm đất trên lối vườn.",
+        "Bridal",
+        "portrait"
+      ),
+      photo(
+        "bridal-veil",
+        "Cận mặt Thảo Vy dưới lớp voan viền ren, ngước nhìn lên",
+        "Ngước nhìn qua lớp voan ren.",
+        "Beauty close-up",
+        "portrait"
+      ),
+      photo(
+        6365,
+        "Thảo Vy mặc váy cưới ren trắng, trùm voan, ngồi trên lối đá",
+        "Dưới lớp voan mỏng.",
+        "Bridal",
+        "portrait"
+      ),
+      photo(
+        6373,
+        "Thảo Vy mặc váy trắng ngồi cạnh đài phun nước",
+        "Bên đài phun nước.",
+        "Bridal",
         "landscape"
       ),
       photo(
-        7553,
-        "Thảo Vy mặc váy trắng ngồi tựa lan can, ngửa mặt đón nắng",
-        "Đón nắng bên lan can.",
-        "Lifestyle",
-        "portrait"
-      ),
-      photo(
-        2517,
-        "Chân dung Thảo Vy giữa khu vườn xanh",
-        "Nắng xuyên qua tán lá.",
-        "Chân dung",
-        "portrait"
-      ),
-      photo(
-        2606,
-        "Thảo Vy mặc váy lụa đỏ rượu vang bước xuống bậc gạch",
-        "Váy đỏ trên bậc gạch cũ.",
-        "Fashion",
-        "portrait"
-      ),
-      photo(
-        3651,
-        "Thảo Vy mặc đầm màu be, tựa lan can trước bức tường cũ",
-        "Đầm be và bức tường loang màu thời gian.",
-        "Street",
-        "portrait"
-      ),
-      photo(
-        8377,
-        "Thảo Vy mặc váy xanh đứng trên ghềnh đá cạnh biển",
-        "Váy xanh bay trong gió biển.",
-        "Lifestyle",
-        "portrait"
-      ),
-      photo(
-        8363,
-        "Thảo Vy mặc váy xanh quay lưng về phía sóng biển",
-        "Quay lưng về phía sóng.",
-        "Lifestyle",
-        "portrait"
-      ),
-      photo(
-        8340,
-        "Thảo Vy mặc đầm đen đứng trên bãi biển lúc hoàng hôn",
-        "Hoàng hôn trên bãi biển.",
-        "Lifestyle",
-        "portrait"
+        6363,
+        "Thảo Vy mặc váy ren trắng cầm bó hoa, đi giữa lối vườn",
+        "Bó hoa trắng trên lối vườn.",
+        "Bridal",
+        "landscape"
       ),
     ],
   },

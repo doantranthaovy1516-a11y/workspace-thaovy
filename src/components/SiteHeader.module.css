@@ -16,38 +16,58 @@
 }
 
 .brand {
+  /* Logo hai tầng: MOUSEY in hoa Didone cao ở trên, "Thảo Vy" viết tay đè lên phần chân chữ */
+  position: relative;
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  align-items: flex-start;
+  line-height: 1;
 }
 
 .brandRow {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 2px;
 }
 
-.brandName {
-  font-size: 2.15rem;
-  line-height: 1;
+.brandCaps {
+  display: inline-block;
+  font-family: var(--font-bodoni), var(--font-serif);
+  font-variation-settings: "opsz" 96;
+  font-weight: 500;
+  font-size: 2.35rem;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  /* ép hẹp chữ cho dáng cao, thanh như mẫu tham khảo; margin âm bù phần bề ngang bị co */
+  transform: scaleX(0.74);
+  transform-origin: left center;
+  margin-right: -1.05em;
 }
 
 .brandSparkle {
   color: var(--accent-rose);
+  margin-top: -4px;
   animation: softTwinkle 3.2s ease-in-out infinite;
 }
 
-.brandSub {
-  /* dòng dưới kiểu "THE SEASONS": in hoa nhỏ, lùi về bên phải dưới chữ viết tay */
+.brandScript {
   align-self: flex-end;
-  margin-top: -2px;
-  padding-right: 22px;
-  font-family: var(--font-serif);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  margin-top: -0.4em;
+  margin-right: -0.6em;
+  font-family: var(--font-signature);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--accent-cherry);
+  -webkit-text-stroke: 0.03em currentColor;
+  paint-order: stroke fill;
+  transform: rotate(-4deg);
+  text-shadow:
+    0 0 3px rgba(246, 239, 231, 0.95),
+    0 0 8px rgba(246, 239, 231, 0.8);
 }
 
 .desktopNav {

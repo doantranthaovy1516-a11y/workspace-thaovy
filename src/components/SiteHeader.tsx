@@ -29,10 +29,10 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           <span className={styles.brandRow}>
-            <span className={`signature ${styles.brandName}`}>{siteConfig.logo.script}</span>
+            <span className={styles.brandCaps}>{siteConfig.logo.script}</span>
             <CuteSparkle size={14} className={styles.brandSparkle} />
           </span>
-          <span className={styles.brandSub}>{siteConfig.logo.caption}</span>
+          <span className={styles.brandScript}>{siteConfig.logo.caption}</span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Điều hướng chính">

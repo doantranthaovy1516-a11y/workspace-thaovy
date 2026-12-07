@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Cormorant_Garamond, Dancing_Script, Great_Vibes } from "next/font/google";
+import {
+  Be_Vietnam_Pro,
+  Bodoni_Moda,
+  Cormorant_Garamond,
+  Dancing_Script,
+  Great_Vibes,
+} from "next/font/google";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -36,6 +42,14 @@ const greatVibes = Great_Vibes({
   display: "swap",
 });
 
+// Logo tầng trên "MOUSEY": Didone cao, tương phản nét thanh–đậm mạnh (chỉ cần chữ Latin không dấu)
+const bodoniModa = Bodoni_Moda({
+  variable: "--font-bodoni",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${siteConfig.brandName} — ${siteConfig.tagline}`,
@@ -54,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${bodoniModa.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}
