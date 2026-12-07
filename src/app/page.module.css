@@ -200,7 +200,7 @@
 .miniPhotoWrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -332,7 +332,8 @@
 .windowPhotoWrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.4;
+  /* đúng tỉ lệ ảnh dọc 2:3 để hiện trọn tấm, không cắt */
+  aspect-ratio: 2 / 3;
 }
 
 .windowNote {

@@ -91,11 +91,7 @@ export default function HomePage() {
                     fill
                     sizes="180px"
                     className={styles.portraitImage}
-                    style={{
-                      objectPosition: "30% 50%",
-                      transform: "scale(1.45)",
-                      transformOrigin: "30% 52%",
-                    }}
+                    style={{ objectPosition: "center 85%" }}
                   />
                 </div>
                 <span className={`handwritten ${styles.miniCaption}`}>lavender mood</span>
