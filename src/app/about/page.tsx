@@ -20,8 +20,8 @@ export default function AboutPage() {
             <div className={styles.portraitCard}>
               <div className={styles.portraitWrap}>
                 <Image
-                  src="/images/portfolio/img-9626.jpg"
-                  alt={siteConfig.fullName}
+                  src="/images/portfolio/img-3399.jpg"
+                  alt={`${siteConfig.fullName} mặc áo dài tím ngồi giữa những chum gốm trong nhà cổ`}
                   fill
                   priority
                   sizes="(max-width: 820px) 100vw, 40vw"

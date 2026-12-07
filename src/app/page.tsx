@@ -66,8 +66,8 @@ export default function HomePage() {
               <div className={styles.mainPolaroid}>
                 <div className={styles.portraitFrame}>
                   <Image
-                    src="/images/portfolio/img-2517.jpg"
-                    alt={`Chân dung ${siteConfig.fullName} giữa khu vườn xanh`}
+                    src="/images/portfolio/img-9626.jpg"
+                    alt={`${siteConfig.fullName} mặc áo dài trắng, đội khăn vấn, ngồi cạnh bình hoa ly`}
                     fill
                     priority
                     sizes="(max-width: 900px) 100vw, 44vw"
@@ -77,7 +77,7 @@ export default function HomePage() {
                 <div className={styles.polaroidFooter}>
                   <span className={`handwritten ${styles.polaroidScript}`}>
                     <ChopinName text={siteConfig.brandName} className={styles.polaroidName} /> ·
-                    garden light
+                    khăn vấn
                   </span>
                   <span className={styles.polaroidMeta}>model portfolio</span>
                 </div>
@@ -86,14 +86,15 @@ export default function HomePage() {
               <div className={styles.miniPolaroid}>
                 <div className={styles.miniPhotoWrap}>
                   <Image
-                    src="/images/portfolio/img-5497.jpg"
-                    alt="Cận mặt Thảo Vy bên chiếc quạt ren"
+                    src="/images/portfolio/img-2620.jpg"
+                    alt="Thảo Vy mặc váy lụa đỏ ngồi bên bàn gỗ dưới ánh đèn vàng"
                     fill
                     sizes="180px"
                     className={styles.portraitImage}
+                    style={{ objectPosition: "center 40%" }}
                   />
                 </div>
-                <span className={`handwritten ${styles.miniCaption}`}>editorial mood</span>
+                <span className={`handwritten ${styles.miniCaption}`}>red dress mood</span>
               </div>
             </div>
           </ScrollReveal>
@@ -117,8 +118,8 @@ export default function HomePage() {
                   </div>
                   <div className={styles.windowPhotoWrap}>
                     <Image
-                      src="/images/portfolio/img-5506.jpg"
-                      alt={siteConfig.fullName}
+                      src="/images/portfolio/img-3879.jpg"
+                      alt={`${siteConfig.fullName} mặc đầm corset đen trên lối đá giữa vườn`}
                       fill
                       sizes="(max-width: 820px) 100vw, 340px"
                       className={styles.portraitImage}
