@@ -66,7 +66,7 @@ export function SiteFooter() {
           © {new Date().getFullYear()} {siteConfig.fullName} · made with{" "}
           <CuteHeart size={13} className={styles.heart} /> &amp; soft light.
         </p>
-        <p>Personal Portfolio · Warm Cream &amp; Cherry Edition</p>
+        <p>Personal Portfolio · Ocean Blue &amp; Silver Edition</p>
       </div>
     </footer>
   );

@@ -1,27 +1,28 @@
 :root {
-  /* Warm Cream, Blush Pink & Deep Cherry Burgundy Palette */
-  --bg-canvas: #f6efe7;
-  --bg-surface: #efe5d8;
+  /* Bảng màu mệnh Thủy: xanh nước biển, xanh navy (bản mệnh) + trắng, bạc, xám ghi (Kim sinh Thủy).
+     Tên biến giữ như cũ (cherry/blush...) để không phải sửa toàn bộ component. */
+  --bg-canvas: #eef3f7;
+  --bg-surface: #e2eaf1;
   --bg-card: #ffffff;
-  --bg-blush: #f7d6df;
-  --bg-blush-soft: #fcf0f3;
-  --bg-sand: #e6dac8;
-  --bg-cherry: #841821;
-  --bg-cherry-hover: #6c121a;
+  --bg-blush: #d6e6f3;
+  --bg-blush-soft: #f0f6fb;
+  --bg-sand: #d5dee7;
+  --bg-cherry: #1e3f6b;
+  --bg-cherry-hover: #152e50;
 
-  --text-primary: #221d1c;
-  --text-secondary: #564a47;
-  --text-muted: #7c6d69;
-  --text-on-dark: #faf4ec;
-  --text-on-dark-muted: rgba(250, 244, 236, 0.8);
+  --text-primary: #141c26;
+  --text-secondary: #3d4957;
+  --text-muted: #5f6b79;
+  --text-on-dark: #f3f7fb;
+  --text-on-dark-muted: rgba(243, 247, 251, 0.8);
 
-  --accent-cherry: #841821;
-  --accent-rose: #c67085;
-  --accent-pink: #f4c7d3;
+  --accent-cherry: #1e3f6b;
+  --accent-rose: #3a6f9f;
+  --accent-pink: #c5dbee;
 
-  --border-subtle: #e9dfd2;
-  --border-strong: #d8c8b6;
-  --border-pink: #efc4d0;
+  --border-subtle: #dbe4ec;
+  --border-strong: #bccad8;
+  --border-pink: #c3d7ea;
 
   /* Typography */
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
@@ -39,9 +40,9 @@
   --radius-xl: 32px;
 
   /* Soft Tactile Shadows */
-  --shadow-card: 0 10px 30px -16px rgba(68, 30, 34, 0.12);
-  --shadow-hover: 0 20px 44px -18px rgba(132, 24, 33, 0.16);
-  --shadow-polaroid: 0 18px 40px -16px rgba(48, 28, 28, 0.18);
+  --shadow-card: 0 10px 30px -16px rgba(20, 38, 64, 0.12);
+  --shadow-hover: 0 20px 44px -18px rgba(30, 63, 107, 0.16);
+  --shadow-polaroid: 0 18px 40px -16px rgba(18, 30, 48, 0.18);
 
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -69,8 +70,8 @@ body {
   flex-direction: column;
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(circle at 12% 10%, rgba(247, 214, 223, 0.38) 0%, transparent 36%),
-    radial-gradient(circle at 88% 24%, rgba(230, 218, 200, 0.42) 0%, transparent 34%);
+    radial-gradient(circle at 12% 10%, rgba(214, 230, 243, 0.38) 0%, transparent 36%),
+    radial-gradient(circle at 88% 24%, rgba(213, 222, 231, 0.42) 0%, transparent 34%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -169,7 +170,7 @@ h4 {
   color: var(--text-on-dark);
   font-size: 0.92rem;
   font-weight: 500;
-  box-shadow: 0 10px 22px -12px rgba(132, 24, 33, 0.55);
+  box-shadow: 0 10px 22px -12px rgba(30, 63, 107, 0.55);
   transition:
     background-color var(--transition-fast),
     transform var(--transition-bouncy),
@@ -179,7 +180,7 @@ h4 {
 .btn-primary:hover {
   background-color: var(--bg-cherry-hover);
   transform: translateY(-2.5px) scale(1.02);
-  box-shadow: 0 16px 28px -12px rgba(132, 24, 33, 0.52);
+  box-shadow: 0 16px 28px -12px rgba(30, 63, 107, 0.52);
 }
 
 .btn-primary:active {
@@ -198,7 +199,7 @@ h4 {
   color: var(--text-primary);
   font-size: 0.92rem;
   font-weight: 500;
-  box-shadow: 0 6px 18px -12px rgba(198, 112, 133, 0.35);
+  box-shadow: 0 6px 18px -12px rgba(79, 134, 184, 0.35);
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
@@ -226,7 +227,7 @@ h4 {
   color: var(--accent-cherry);
   font-size: 0.93rem;
   font-weight: 600;
-  box-shadow: 0 10px 24px -12px rgba(24, 6, 8, 0.35);
+  box-shadow: 0 10px 24px -12px rgba(6, 12, 22, 0.35);
   transition:
     background-color var(--transition-fast),
     transform var(--transition-bouncy);

@@ -25,7 +25,7 @@ export default function HomePage() {
           <ScrollReveal className={styles.heroCopy} distance={20}>
             <span className={`handwritten ${styles.heroScript}`}>{siteConfig.heroGreeting}</span>
             <h1 className={styles.heroTitle}>
-              <span className={`signature ${styles.heroName}`}>{siteConfig.heroName}</span>
+              <span className={styles.heroName}>{siteConfig.heroName}</span>
               <span className={styles.heroHeadline}>{siteConfig.heroHeadline}</span>
             </h1>
             <p className={styles.heroSummary}>{siteConfig.heroSummary}</p>

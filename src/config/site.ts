@@ -95,13 +95,13 @@ export const siteConfig = {
     handwritten: "my aesthetic & vibe",
     title: "Cá tính ngoài phố, sang trọng trong khung hình",
     description:
-      "Hai concept mình hợp nhất là street style tự do và editorial chỉn chu. Bảng màu nhận diện vẫn là kem ấm, hồng phấn và đỏ cherry — mềm mại nhưng luôn có điểm nhấn.",
+      "Hai concept mình hợp nhất là street style tự do và editorial chỉn chu. Bảng màu nhận diện theo mệnh Thủy của mình: xanh nước biển, xanh navy cùng trắng và bạc — trong trẻo nhưng vẫn có chiều sâu.",
     palette: [
-      { name: "Kem ấm", hex: "#F6EFE7" },
-      { name: "Hồng phấn", hex: "#F7D6DF" },
-      { name: "Hồng bụi", hex: "#C67085" },
-      { name: "Đỏ Cherry", hex: "#841821" },
-      { name: "Cát dịu", hex: "#E6DAC8" },
+      { name: "Trắng sương", hex: "#EEF3F7" },
+      { name: "Xanh nhạt", hex: "#D6E6F3" },
+      { name: "Xanh nước biển", hex: "#3A6F9F" },
+      { name: "Xanh navy", hex: "#1E3F6B" },
+      { name: "Bạc ghi", hex: "#D5DEE7" },
     ],
     pillars: [
       {

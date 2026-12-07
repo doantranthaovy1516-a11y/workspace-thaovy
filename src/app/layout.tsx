@@ -5,6 +5,7 @@ import {
   Cormorant_Garamond,
   Dancing_Script,
   Great_Vibes,
+  Pinyon_Script,
 } from "next/font/google";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -50,6 +51,14 @@ const bodoniModa = Bodoni_Moda({
   display: "swap",
 });
 
+// "Thảo Vy" ở lời chào đầu trang: copperplate nét mảnh, thanh lịch, có đủ dấu tiếng Việt
+const pinyonScript = Pinyon_Script({
+  variable: "--font-pinyon",
+  subsets: ["latin", "vietnamese"],
+  weight: "400",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${siteConfig.brandName} — ${siteConfig.tagline}`,
@@ -68,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${bodoniModa.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${bodoniModa.variable} ${pinyonScript.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}
