@@ -24,6 +24,8 @@ export const siteConfig = {
   brandName: "Thảo Vy",
   fullName: "Đoàn Trần Thảo Vy",
   nickname: "Vy",
+  // Logo 2 tầng trên thanh menu: biệt danh viết tay + tên in hoa nhỏ bên dưới
+  logo: { script: "Mousey", caption: "Thảo Vy" },
   tagline: "Mẫu ảnh tự do · Street style & Editorial",
   location: "TP. Hồ Chí Minh, Việt Nam",
   // Chưa có email công khai: khách liên hệ qua tin nhắn Instagram

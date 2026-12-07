@@ -22,12 +22,17 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link href="/" className={styles.brand} onClick={() => setMenuOpen(false)}>
+        <Link
+          href="/"
+          className={styles.brand}
+          aria-label={`${siteConfig.logo.script} — ${siteConfig.logo.caption}, về trang chủ`}
+          onClick={() => setMenuOpen(false)}
+        >
           <span className={styles.brandRow}>
-            <span className={`signature ${styles.brandName}`}>{siteConfig.brandName}</span>
+            <span className={`signature ${styles.brandName}`}>{siteConfig.logo.script}</span>
             <CuteSparkle size={14} className={styles.brandSparkle} />
           </span>
-          <span className={styles.brandSub}>model &amp; portfolio</span>
+          <span className={styles.brandSub}>{siteConfig.logo.caption}</span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Điều hướng chính">

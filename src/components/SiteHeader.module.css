@@ -38,10 +38,14 @@
 }
 
 .brandSub {
+  /* dòng dưới kiểu "THE SEASONS": in hoa nhỏ, lùi về bên phải dưới chữ viết tay */
+  align-self: flex-end;
+  margin-top: -2px;
+  padding-right: 22px;
   font-family: var(--font-serif);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent-cherry);
 }
