@@ -28,24 +28,27 @@
   position: relative;
   z-index: 1;
   align-self: flex-end;
-  margin-right: -0.7em;
-  margin-bottom: -0.36em;
+  margin-right: -1.1em;
+  margin-bottom: -0.2em;
   font-family: var(--font-corinthia), var(--font-signature);
   font-weight: 400;
-  font-size: 2.9rem;
+  font-size: 2.6rem;
   line-height: 0.8;
   white-space: nowrap;
   color: var(--accent-cherry);
 }
 
 .brandSerif {
-  font-family: var(--font-playfair-display), var(--font-serif);
-  font-weight: 700;
-  font-size: 1.95rem;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  /* "Thảo Vy" copperplate nét thanh–đậm (Pinyon Script, có đủ dấu tiếng Việt) */
+  padding-right: 0.15em;
+  font-family: var(--font-pinyon), var(--font-signature);
+  font-weight: 400;
+  font-size: 2.15rem;
+  line-height: 1.05;
   white-space: nowrap;
   color: var(--text-primary);
+  -webkit-text-stroke: 0.025em currentColor;
+  paint-order: stroke fill;
 }
 
 .desktopNav {

@@ -113,7 +113,7 @@ export const photoAlbums: PhotoAlbum[] = [
     concept: "Truyền thống",
     setting: "Nhà cổ, tường gạch & chum gốm",
     mood: "Hoài cổ · Dịu dàng",
-    coverImage: img(3399),
+    coverImage: img(3400),
     story:
       "Áo dài tím giữa nhà cổ: chum gốm, bình hoa ly, tường gạch nắng chiều và mái ngói rêu. Bộ ảnh hợp với các studio áo dài cần mẫu cho concept truyền thống.",
     photos: [

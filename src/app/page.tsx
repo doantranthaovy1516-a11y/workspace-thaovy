@@ -86,15 +86,19 @@ export default function HomePage() {
               <div className={styles.miniPolaroid}>
                 <div className={styles.miniPhotoWrap}>
                   <Image
-                    src="/images/portfolio/img-2620.jpg"
-                    alt="Thảo Vy mặc váy lụa đỏ ngồi bên bàn gỗ dưới ánh đèn vàng"
+                    src="/images/portfolio/img-3399.jpg"
+                    alt="Thảo Vy mặc áo dài tím ngồi giữa những chum gốm trong nhà cổ"
                     fill
                     sizes="180px"
                     className={styles.portraitImage}
-                    style={{ objectPosition: "center 40%" }}
+                    style={{
+                      objectPosition: "30% 50%",
+                      transform: "scale(1.45)",
+                      transformOrigin: "30% 52%",
+                    }}
                   />
                 </div>
-                <span className={`handwritten ${styles.miniCaption}`}>red dress mood</span>
+                <span className={`handwritten ${styles.miniCaption}`}>lavender mood</span>
               </div>
             </div>
           </ScrollReveal>

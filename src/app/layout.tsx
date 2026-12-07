@@ -6,7 +6,6 @@ import {
   Dancing_Script,
   Great_Vibes,
   Pinyon_Script,
-  Playfair_Display,
 } from "next/font/google";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionPrimitives";
@@ -53,15 +52,7 @@ const corinthia = Corinthia({
   display: "swap",
 });
 
-// Logo: "Thảo Vy" serif Didone đậm, có đủ dấu tiếng Việt
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin", "vietnamese"],
-  weight: "700",
-  display: "swap",
-});
-
-// "Thảo Vy" ở lời chào đầu trang: copperplate nét mảnh, thanh lịch, có đủ dấu tiếng Việt
+// Logo header "Thảo Vy" (dưới "Mousey") + dự phòng cho Chopin: copperplate có đủ dấu tiếng Việt
 const pinyonScript = Pinyon_Script({
   variable: "--font-pinyon",
   subsets: ["latin", "vietnamese"],
@@ -95,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${playfairDisplay.variable} ${pinyonScript.variable} ${chopinScript.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${pinyonScript.variable} ${chopinScript.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}
