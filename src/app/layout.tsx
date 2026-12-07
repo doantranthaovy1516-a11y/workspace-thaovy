@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import {
   Be_Vietnam_Pro,
-  Bodoni_Moda,
   Cormorant_Garamond,
+  Corinthia,
   Dancing_Script,
   Great_Vibes,
   Pinyon_Script,
+  Playfair_Display,
 } from "next/font/google";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -43,11 +44,19 @@ const greatVibes = Great_Vibes({
   display: "swap",
 });
 
-// Logo tầng trên "MOUSEY": Didone cao, tương phản nét thanh–đậm mạnh (chỉ cần chữ Latin không dấu)
-const bodoniModa = Bodoni_Moda({
-  variable: "--font-bodoni",
+// Logo kiểu "Old Money": "Mousey" viết tay nét mảnh (chỉ cần chữ Latin không dấu)
+const corinthia = Corinthia({
+  variable: "--font-corinthia",
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: "400",
+  display: "swap",
+});
+
+// Logo: "Thảo Vy" serif Didone đậm, có đủ dấu tiếng Việt
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
+  subsets: ["latin", "vietnamese"],
+  weight: "900",
   display: "swap",
 });
 
@@ -77,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${bodoniModa.variable} ${pinyonScript.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${playfairDisplay.variable} ${pinyonScript.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}

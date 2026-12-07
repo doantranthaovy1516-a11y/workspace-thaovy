@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { CuteSparkle } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/config/site";
 import styles from "./SiteHeader.module.css";
 
@@ -28,11 +27,8 @@ export function SiteHeader() {
           aria-label={`${siteConfig.logo.script} — ${siteConfig.logo.caption}, về trang chủ`}
           onClick={() => setMenuOpen(false)}
         >
-          <span className={styles.brandRow}>
-            <span className={styles.brandCaps}>{siteConfig.logo.script}</span>
-            <CuteSparkle size={14} className={styles.brandSparkle} />
-          </span>
-          <span className={styles.brandScript}>{siteConfig.logo.caption}</span>
+          <span className={styles.brandScript}>{siteConfig.logo.script}</span>
+          <span className={styles.brandSerif}>{siteConfig.logo.caption}</span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Điều hướng chính">

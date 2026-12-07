@@ -16,58 +16,36 @@
 }
 
 .brand {
-  /* Logo hai tầng: MOUSEY in hoa Didone cao ở trên, "Thảo Vy" viết tay đè lên phần chân chữ */
-  position: relative;
-  display: flex;
+  /* Logo kiểu "Old Money": "Mousey" viết tay mảnh ở trên, lệch phải,
+     đè lên phần đầu chữ serif đậm "Thảo Vy" ở dưới */
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   line-height: 1;
 }
 
-.brandRow {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 2px;
-}
-
-.brandCaps {
-  display: inline-block;
-  font-family: var(--font-bodoni), var(--font-serif);
-  font-variation-settings: "opsz" 96;
-  font-weight: 700;
-  font-size: 2.35rem;
-  line-height: 0.82;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  /* ép hẹp chữ cho dáng cao, thanh như mẫu tham khảo; margin âm bù phần bề ngang bị co */
-  transform: scaleX(0.74);
-  transform-origin: left center;
-  margin-right: -1.05em;
-}
-
-.brandSparkle {
-  color: var(--accent-rose);
-  margin-top: -4px;
-  animation: softTwinkle 3.2s ease-in-out infinite;
-}
-
 .brandScript {
+  position: relative;
+  z-index: 1;
   align-self: flex-end;
-  margin-top: -0.4em;
-  margin-right: -0.6em;
-  font-family: var(--font-signature);
+  margin-right: -0.7em;
+  margin-bottom: -0.36em;
+  font-family: var(--font-corinthia), var(--font-signature);
   font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 1;
+  font-size: 2.9rem;
+  line-height: 0.8;
   white-space: nowrap;
   color: var(--accent-cherry);
-  -webkit-text-stroke: 0.03em currentColor;
-  paint-order: stroke fill;
-  transform: rotate(-4deg);
-  text-shadow:
-    0 0 3px rgba(238, 243, 247, 0.95),
-    0 0 8px rgba(238, 243, 247, 0.8);
+}
+
+.brandSerif {
+  font-family: var(--font-playfair-display), var(--font-serif);
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text-primary);
 }
 
 .desktopNav {
