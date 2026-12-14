@@ -6,6 +6,7 @@ import {
   Dancing_Script,
   Great_Vibes,
   Pinyon_Script,
+  Tinos,
 } from "next/font/google";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionPrimitives";
@@ -52,7 +53,7 @@ const corinthia = Corinthia({
   display: "swap",
 });
 
-// Logo header "Thảo Vy" (dưới "Mousey") + dự phòng cho Chopin: copperplate có đủ dấu tiếng Việt
+// Dự phòng cho Chopin Script (có đủ dấu tiếng Việt)
 const pinyonScript = Pinyon_Script({
   variable: "--font-pinyon",
   subsets: ["latin", "vietnamese"],
@@ -65,6 +66,15 @@ const pinyonScript = Pinyon_Script({
 const chopinScript = localFont({
   src: "../fonts/ChopinScript.ttf",
   variable: "--font-chopin",
+  display: "swap",
+});
+
+// Logo header "Thảo Vy": chữ đứng kiểu Times New Roman. Tinos (Apache 2.0) có số đo chữ
+// giống hệt Times New Roman và đủ dấu tiếng Việt; dùng được trên mọi máy, kể cả Android
+const tinos = Tinos({
+  variable: "--font-tinos",
+  subsets: ["latin", "vietnamese"],
+  weight: "400",
   display: "swap",
 });
 
@@ -86,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${pinyonScript.variable} ${chopinScript.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${pinyonScript.variable} ${chopinScript.variable} ${tinos.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}

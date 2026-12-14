@@ -25,30 +25,32 @@
 }
 
 .brandScript {
+  /* "Mousey" viết tay bay bổng, xoay nghiêng lên như đang bay */
   position: relative;
   z-index: 1;
   align-self: flex-end;
-  margin-right: -1.1em;
-  margin-bottom: -0.2em;
+  margin-right: -1.05em;
+  margin-bottom: -0.3em;
   font-family: var(--font-corinthia), var(--font-signature);
   font-weight: 400;
-  font-size: 2.6rem;
+  font-size: 2.7rem;
   line-height: 0.8;
   white-space: nowrap;
   color: var(--accent-cherry);
+  transform: rotate(-7deg);
+  transform-origin: left bottom;
 }
 
 .brandSerif {
-  /* "Thảo Vy" copperplate nét thanh–đậm (Pinyon Script, có đủ dấu tiếng Việt) */
-  padding-right: 0.15em;
-  font-family: var(--font-pinyon), var(--font-signature);
+  /* "Thảo Vy" chữ đứng kiểu Times New Roman */
+  font-family: var(--font-tinos), "Times New Roman", Times, serif;
   font-weight: 400;
-  font-size: 2.15rem;
-  line-height: 1.05;
+  font-style: normal;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   color: var(--text-primary);
-  -webkit-text-stroke: 0.025em currentColor;
-  paint-order: stroke fill;
 }
 
 .desktopNav {
