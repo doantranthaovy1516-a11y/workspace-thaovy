@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Camera, MapPin } from "lucide-react";
 import { CuteBow, ScrollReveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
-import { photoAlbums } from "@/data/albums";
+import { type PhotoAlbum, photoAlbums } from "@/data/albums";
 import styles from "./gallery.module.css";
 
 export const metadata: Metadata = {
@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   description:
     "Portfolio mẫu ảnh của Thảo Vy: editorial, áo dài – cổ phục và lifestyle ngoài trời.",
 };
+
+/** 2–3 ảnh xem trước cho mỗi concept: ảnh bìa trước, rồi các ảnh khác trong bộ. */
+function previewPhotos(album: PhotoAlbum) {
+  const cover = album.photos.find((photo) => photo.src === album.coverImage);
+  const rest = album.photos.filter((photo) => photo.src !== album.coverImage);
+  return (cover ? [cover, ...rest] : rest).slice(0, 3);
+}
 
 export default function GalleryPage() {
   return (
@@ -30,15 +37,23 @@ export default function GalleryPage() {
           {photoAlbums.map((album) => (
             <StaggerItem key={album.slug}>
               <Link href={`/gallery/${album.slug}`} className={styles.albumRow}>
-                <div className={styles.coverWrap}>
+                <div className={styles.collage} data-count={previewPhotos(album).length}>
                   <span className={styles.washiTape} aria-hidden="true" />
-                  <Image
-                    src={album.coverImage}
-                    alt={album.title}
-                    fill
-                    sizes="(max-width: 820px) 100vw, 55vw"
-                    className={styles.coverImage}
-                  />
+                  {previewPhotos(album).map((photo, index) => (
+                    <div key={photo.id} className={styles.collageCell}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes={
+                          index === 0
+                            ? "(max-width: 820px) 60vw, 33vw"
+                            : "(max-width: 820px) 40vw, 22vw"
+                        }
+                        className={styles.coverImage}
+                      />
+                    </div>
+                  ))}
                 </div>
 
                 <div className={styles.info}>

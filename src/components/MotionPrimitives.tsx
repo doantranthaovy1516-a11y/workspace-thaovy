@@ -58,7 +58,9 @@ export function StaggerGroup({ children, className, stagger = 0.09 }: StaggerGro
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      // "some": hiện ngay khi nhóm bắt đầu vào màn hình. Không dùng tỉ lệ (vd 0.12) vì nhóm dài
+      // (danh sách 12 album trên điện thoại ~8.000px) sẽ không bao giờ đạt đủ tỉ lệ → trang trắng.
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {

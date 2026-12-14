@@ -6,7 +6,7 @@ import {
   Dancing_Script,
   Great_Vibes,
   Pinyon_Script,
-  Tinos,
+  Alex_Brush,
 } from "next/font/google";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionPrimitives";
@@ -69,10 +69,9 @@ const chopinScript = localFont({
   display: "swap",
 });
 
-// Logo header "Thảo Vy": chữ đứng kiểu Times New Roman. Tinos (Apache 2.0) có số đo chữ
-// giống hệt Times New Roman và đủ dấu tiếng Việt; dùng được trên mọi máy, kể cả Android
-const tinos = Tinos({
-  variable: "--font-tinos",
+// Logo header "Thảo Vy" (dưới "Mousey"): Alex Brush — nét tròn, mềm, có đủ dấu tiếng Việt
+const alexBrush = Alex_Brush({
+  variable: "--font-alex-brush",
   subsets: ["latin", "vietnamese"],
   weight: "400",
   display: "swap",
@@ -96,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${pinyonScript.variable} ${chopinScript.variable} ${tinos.variable}`}
+      className={`${cormorant.variable} ${beVietnam.variable} ${dancingScript.variable} ${greatVibes.variable} ${corinthia.variable} ${pinyonScript.variable} ${chopinScript.variable} ${alexBrush.variable}`}
     >
       <body>
         {/* Không có JavaScript thì animation không chạy: hiện ngay mọi khối đang ẩn chờ hiệu ứng */}

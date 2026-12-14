@@ -51,13 +51,36 @@
   box-shadow: var(--shadow-hover);
 }
 
-.coverWrap {
+/* Ghép 2–3 ảnh mỗi concept: 1 ảnh lớn bên trái, các ảnh còn lại xếp chồng bên phải */
+.collage {
   position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
+  aspect-ratio: 5 / 4;
+}
+
+.collage[data-count="2"] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.collage[data-count="1"] {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.collageCell {
+  position: relative;
   overflow: hidden;
+  border-radius: var(--radius-md);
   background-color: var(--bg-surface);
+}
+
+.collageCell:first-of-type {
+  grid-row: 1 / -1;
 }
 
 .washiTape {
@@ -74,8 +97,7 @@
 
 .coverImage {
   object-fit: cover;
-  /* ảnh chân dung: giữ phần đầu/khuôn mặt khi cắt khung ngang */
-  object-position: center 22%;
+  object-position: center 30%;
   transition: transform 520ms var(--ease-smooth);
 }
 
