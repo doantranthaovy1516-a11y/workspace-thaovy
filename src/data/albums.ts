@@ -34,7 +34,9 @@ const photo = (
 ): PhotoItem => ({ id: `img-${key}`, src: img(key), alt, caption, aspect, tag });
 
 /*
- * Mỗi album = một buổi chụp / một concept, hiển thị đầy đủ ảnh đang có.
+ * Mỗi concept giữ 2–3 ảnh mạnh nhất, chọn theo: (1) dáng — ưu tiên một tấm toàn thân khoe chiều cao,
+ * (2) trang phục, (3) concept/bối cảnh, và một tấm cận khoe mắt hoặc tóc dài. Ảnh đầu là ảnh bìa.
+ * Ảnh còn lại của từng buổi chụp vẫn nằm trong public/images/portfolio để thay khi cần.
  * Chưa đăng: áo dài khăn rằn (8626) — theo ý Vy không đưa vào.
  */
 export const photoAlbums: PhotoAlbum[] = [
@@ -45,17 +47,10 @@ export const photoAlbums: PhotoAlbum[] = [
     concept: "Fashion · Glam",
     setting: "Quán cà phê tường vàng & bậc gạch",
     mood: "Ấm · Quyến rũ",
-    coverImage: img(2620),
+    coverImage: img(2603),
     story:
       "Chiếc váy lụa đỏ một vai giữa không gian tường vàng, đèn tường và đôi cánh trắng. Tông màu ấm làm nổi chất lụa và thần thái.",
     photos: [
-      photo(
-        2620,
-        "Thảo Vy mặc váy lụa đỏ ngồi bên bàn gỗ, cầm điện thoại, ngón tay chạm môi",
-        "Ánh đèn vàng bên bàn gỗ.",
-        "Fashion",
-        "portrait"
-      ),
       photo(
         2603,
         "Thảo Vy mặc váy lụa đỏ một vai đứng trước đôi cánh thiên thần trắng",
@@ -70,6 +65,13 @@ export const photoAlbums: PhotoAlbum[] = [
         "Fashion",
         "portrait"
       ),
+      photo(
+        2620,
+        "Thảo Vy mặc váy lụa đỏ ngồi bên bàn gỗ, cầm điện thoại, ngón tay chạm môi",
+        "Ánh đèn vàng bên bàn gỗ.",
+        "Fashion",
+        "portrait"
+      ),
     ],
   },
   {
@@ -79,22 +81,22 @@ export const photoAlbums: PhotoAlbum[] = [
     concept: "Glam · Editorial",
     setting: "Sân vườn & phòng cổ điển",
     mood: "Quyến rũ · Sang trọng",
-    coverImage: img(3879),
+    coverImage: img(5633),
     story:
       "Một bộ đầm corset đen, hai bối cảnh: lối đi lát đá giữa vườn và căn phòng ấm ánh đèn. Tông đen làm nổi thần thái và đường nét.",
     photos: [
-      photo(
-        3879,
-        "Thảo Vy mặc đầm corset đen dài đứng trên lối đi lát đá giữa vườn",
-        "Lối đá giữa khu vườn xanh.",
-        "Editorial",
-        "portrait"
-      ),
       photo(
         5633,
         "Thảo Vy mặc đầm corset đen, ngồi trong căn phòng cổ điển",
         "Corset đen và ánh đèn vàng trong phòng.",
         "Glam",
+        "portrait"
+      ),
+      photo(
+        3879,
+        "Thảo Vy mặc đầm corset đen dài đứng trên lối đi lát đá giữa vườn",
+        "Lối đá giữa khu vườn xanh.",
+        "Editorial",
         "portrait"
       ),
       photo(
@@ -118,13 +120,6 @@ export const photoAlbums: PhotoAlbum[] = [
       "Áo dài tím giữa nhà cổ: chum gốm, bình hoa ly, tường gạch nắng chiều và mái ngói rêu. Bộ ảnh hợp với các studio áo dài cần mẫu cho concept truyền thống.",
     photos: [
       photo(
-        3399,
-        "Thảo Vy mặc áo dài tím ngồi giữa những chum gốm trong nhà cổ",
-        "Giữa những chum gốm.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
         3400,
         "Thảo Vy mặc áo dài tím đứng bên tường gạch",
         "Nắng chiều trên bức tường gạch.",
@@ -132,30 +127,16 @@ export const photoAlbums: PhotoAlbum[] = [
         "portrait"
       ),
       photo(
-        3485,
-        "Thảo Vy mặc áo dài tím, tựa vào bức tường mái ngói rêu",
-        "Mái ngói rêu phong.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
-        3489,
-        "Chân dung Thảo Vy mặc áo dài tím, nhìn về phía máy ảnh",
-        "Chân dung với khuyên tai ngọc.",
-        "Chân dung",
-        "portrait"
-      ),
-      photo(
-        3557,
-        "Thảo Vy mặc áo dài tím ngồi tựa bình gốm trong nhà cổ",
-        "Tựa bình gốm trong nhà cổ.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
         3779,
         "Thảo Vy mặc áo dài tím, tựa đầu bên miệng chum nước có hoa tím",
         "Bên chum nước hoa tím.",
+        "Áo dài",
+        "portrait"
+      ),
+      photo(
+        3399,
+        "Thảo Vy mặc áo dài tím ngồi giữa những chum gốm trong nhà cổ",
+        "Giữa những chum gốm.",
         "Áo dài",
         "portrait"
       ),
@@ -186,13 +167,6 @@ export const photoAlbums: PhotoAlbum[] = [
         "Áo dài",
         "portrait"
       ),
-      photo(
-        9636,
-        "Thảo Vy mặc áo dài trắng, tựa đầu trên bàn gỗ cạnh bình sứ",
-        "Tựa đầu bên bình sứ.",
-        "Áo dài",
-        "portrait"
-      ),
     ],
   },
   {
@@ -217,13 +191,6 @@ export const photoAlbums: PhotoAlbum[] = [
         8267,
         "Thảo Vy mặc corset nâu và chân váy xếp ly, đứng giữa bãi cỏ",
         "Dáng đứng tự do giữa bãi cỏ.",
-        "Street style",
-        "portrait"
-      ),
-      photo(
-        8265,
-        "Thảo Vy toàn thân trên bãi cỏ rộng, mặc chân váy xếp ly và bốt trắng",
-        "Toàn thân, bốt trắng và khoảng trời rộng.",
         "Street style",
         "portrait"
       ),
@@ -268,20 +235,6 @@ export const photoAlbums: PhotoAlbum[] = [
         "Editorial",
         "portrait"
       ),
-      photo(
-        5496,
-        "Cận mặt Thảo Vy, quạt ren che nửa khuôn mặt",
-        "Nửa khuôn mặt sau lớp ren.",
-        "Beauty close-up",
-        "portrait"
-      ),
-      photo(
-        5472,
-        "Thảo Vy nép sau rèm nhung đỏ, nhìn về phía máy ảnh",
-        "Một ánh nhìn hé lộ.",
-        "Editorial",
-        "portrait"
-      ),
     ],
   },
   {
@@ -303,13 +256,6 @@ export const photoAlbums: PhotoAlbum[] = [
         "portrait"
       ),
       photo(
-        3651,
-        "Thảo Vy mặc đầm nâu tựa lan can trước bức tường cũ, ngửa mặt",
-        "Bức tường loang màu thời gian.",
-        "Editorial",
-        "portrait"
-      ),
-      photo(
         1557,
         "Thảo Vy mặc đầm halter nâu đứng ở chân cầu thang dưới ngọn đèn tường",
         "Dưới ngọn đèn tường.",
@@ -317,17 +263,10 @@ export const photoAlbums: PhotoAlbum[] = [
         "portrait"
       ),
       photo(
-        3648,
-        "Thảo Vy mặc đầm nâu quay lưng, tựa lan can trắng nhìn ra ngoài",
-        "Lan can trắng lúc chạng vạng.",
-        "Fashion",
-        "portrait"
-      ),
-      photo(
-        1558,
-        "Thảo Vy mặc đầm nâu, một tay vịn cầu thang gỗ, nhìn xuống",
-        "Tay vịn cầu thang gỗ.",
-        "Glam",
+        3651,
+        "Thảo Vy mặc đầm nâu tựa lan can trước bức tường cũ, ngửa mặt",
+        "Bức tường loang màu thời gian.",
+        "Editorial",
         "portrait"
       ),
     ],
@@ -339,29 +278,15 @@ export const photoAlbums: PhotoAlbum[] = [
     concept: "Lifestyle · Editorial",
     setting: "Biệt thự cổ điển & sân vườn",
     mood: "Trong trẻo · Ánh sáng tự nhiên",
-    coverImage: img(7550),
+    coverImage: img(2517),
     story:
       "Buổi chụp ngoài trời với ánh nắng trưa: tường vàng, lan can con tiện, cột La Mã và một cánh cửa gỗ vòm đã cũ. Váy trắng giữ cho cả bộ ảnh nhẹ và sáng.",
     photos: [
-      photo(
-        7550,
-        "Thảo Vy mặc váy trắng ngồi ghế trong suốt trước cánh cửa gỗ vòm",
-        "Trước cánh cửa gỗ vòm.",
-        "Editorial",
-        "portrait"
-      ),
       photo(
         2517,
         "Chân dung Thảo Vy mặc váy halter trắng giữa khu vườn xanh",
         "Nắng xuyên qua tán lá.",
         "Chân dung",
-        "portrait"
-      ),
-      photo(
-        7552,
-        "Thảo Vy mặc váy halter trắng, tựa tay lên lan can vàng, nghiêng đầu mỉm cười",
-        "Tựa lan can vàng nắng.",
-        "Lifestyle",
         "portrait"
       ),
       photo(
@@ -372,10 +297,10 @@ export const photoAlbums: PhotoAlbum[] = [
         "landscape"
       ),
       photo(
-        7553,
-        "Thảo Vy mặc váy trắng ngồi tựa lan can, ngửa mặt đón nắng",
-        "Đón nắng bên lan can.",
-        "Lifestyle",
+        7550,
+        "Thảo Vy mặc váy trắng ngồi ghế trong suốt trước cánh cửa gỗ vòm",
+        "Trước cánh cửa gỗ vòm.",
+        "Editorial",
         "portrait"
       ),
     ],
@@ -412,20 +337,6 @@ export const photoAlbums: PhotoAlbum[] = [
         "Cổ phục",
         "portrait"
       ),
-      photo(
-        6761,
-        "Thảo Vy mặc yếm trắng ngồi bên hoa, nhìn xuống",
-        "Bên những bông hoa vàng.",
-        "Cổ phục",
-        "portrait"
-      ),
-      photo(
-        6767,
-        "Thảo Vy mặc yếm trắng và váy đỏ, ngồi bên cối đá",
-        "Nghỉ chân bên cối đá.",
-        "Cổ phục",
-        "portrait"
-      ),
     ],
   },
   {
@@ -454,13 +365,6 @@ export const photoAlbums: PhotoAlbum[] = [
         "portrait"
       ),
       photo(
-        5513,
-        "Thảo Vy mặc áo dài trắng, đội nón lá, tóc tết dài",
-        "Tóc tết dài và nón lá.",
-        "Áo dài",
-        "portrait"
-      ),
-      photo(
         5510,
         "Cận mặt Thảo Vy bên vành nón lá",
         "Cận mặt bên vành nón.",
@@ -476,10 +380,17 @@ export const photoAlbums: PhotoAlbum[] = [
     concept: "Bridal",
     setting: "Sân vườn",
     mood: "Trong trẻo · Lãng mạn",
-    coverImage: img(6369),
+    coverImage: img(6373),
     story:
       "Concept váy cưới nhẹ nhàng: ren trắng, voan dài chạm đất và bó hoa trắng. Phù hợp để tham khảo cho các studio ảnh cưới hoặc thương hiệu váy cưới cần mẫu.",
     photos: [
+      photo(
+        6373,
+        "Thảo Vy mặc váy trắng ngồi cạnh đài phun nước",
+        "Bên đài phun nước.",
+        "Bridal",
+        "landscape"
+      ),
       photo(
         6369,
         "Thảo Vy mặc váy cưới, voan dài, quay lưng đi giữa lối vườn",
@@ -494,27 +405,6 @@ export const photoAlbums: PhotoAlbum[] = [
         "Beauty close-up",
         "portrait"
       ),
-      photo(
-        6373,
-        "Thảo Vy mặc váy trắng ngồi cạnh đài phun nước",
-        "Bên đài phun nước.",
-        "Bridal",
-        "landscape"
-      ),
-      photo(
-        6365,
-        "Thảo Vy mặc váy cưới ren trắng, trùm voan, ngồi trên lối đá",
-        "Dưới lớp voan mỏng.",
-        "Bridal",
-        "portrait"
-      ),
-      photo(
-        6363,
-        "Thảo Vy mặc váy ren trắng cầm bó hoa, đi giữa lối vườn",
-        "Bó hoa trắng trên lối vườn.",
-        "Bridal",
-        "landscape"
-      ),
     ],
   },
   {
@@ -524,21 +414,21 @@ export const photoAlbums: PhotoAlbum[] = [
     concept: "Lifestyle · Ngoài trời",
     setting: "Biển",
     mood: "Tự do · Ánh sáng tự nhiên",
-    coverImage: img(8377),
+    coverImage: img(8363),
     story:
       "Những khung hình bên biển: gió, sóng và ánh hoàng hôn — nơi mình thả lỏng và chuyển dáng theo chuyển động của váy.",
     photos: [
       photo(
-        8377,
-        "Thảo Vy mặc váy xanh đứng trên ghềnh đá cạnh biển",
-        "Váy xanh bay trong gió biển.",
+        8363,
+        "Thảo Vy mặc váy xanh quay lưng về phía sóng biển",
+        "Quay lưng về phía sóng.",
         "Lifestyle",
         "portrait"
       ),
       photo(
-        8363,
-        "Thảo Vy mặc váy xanh quay lưng về phía sóng biển",
-        "Quay lưng về phía sóng.",
+        8377,
+        "Thảo Vy mặc váy xanh đứng trên ghềnh đá cạnh biển",
+        "Váy xanh bay trong gió biển.",
         "Lifestyle",
         "portrait"
       ),

@@ -5,6 +5,11 @@
   align-items: start;
 }
 
+/* Concept 3 ảnh: xếp 3 cột ngang cho cân, không bỏ trống ô */
+.grid[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .figure {
   display: flex;
   flex-direction: column;
@@ -166,8 +171,19 @@
   transform: scale(1.08);
 }
 
+@media (max-width: 960px) {
+  .grid[data-count="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid[data-count="3"] > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 720px) {
-  .grid {
+  .grid,
+  .grid[data-count="3"] {
     grid-template-columns: 1fr;
   }
 }

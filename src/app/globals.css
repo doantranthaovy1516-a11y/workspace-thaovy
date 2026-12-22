@@ -27,8 +27,9 @@
   /* Typography */
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-script: var(--font-dancing), cursive;
-  --font-signature: var(--font-great-vibes), var(--font-dancing), cursive;
+  /* Bộ chữ: Cormorant (tiêu đề, chữ nghiêng trang trí) · Be Vietnam Pro (nội dung)
+     · Alex Brush (chữ ký tên "Thảo Vy") · Corinthia (chỉ cho "Mousey" trên logo) */
+  --font-signature: var(--font-alex-brush), cursive;
 
   /* Spacing & Radii */
   --container-max: 1120px;
@@ -140,60 +141,22 @@ h4 {
   color: var(--accent-cherry);
 }
 
+/* Dòng chữ trang trí: chữ nghiêng Cormorant — editorial, hợp với tiêu đề */
 .handwritten {
-  font-family: var(--font-script);
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
   color: var(--accent-rose);
   line-height: 1.2;
 }
 
-/* Chữ ký tên "Thảo Vy" — script calligraphy, viền nét mảnh để chữ đậm hơn */
+/* Chữ ký tên "Thảo Vy" — cùng font Alex Brush với logo */
 .signature {
   font-family: var(--font-signature);
   font-weight: 400;
   color: var(--accent-cherry);
-  -webkit-text-stroke: 0.035em currentColor;
-  paint-order: stroke fill;
-  word-spacing: 0.12em;
   line-height: 1.15;
-}
-
-/* Tên "Thảo Vy" bằng Chopin Script (xem components/ChopinName.tsx) */
-.chopin {
-  font-family: var(--font-chopin), var(--font-pinyon), cursive;
-  font-weight: 400;
-  font-style: normal;
-  color: var(--accent-cherry);
-  line-height: 1.2;
-  word-spacing: 0.08em;
-}
-
-/* Chopin Script thiếu chữ "ả": vẽ dấu hỏi nét mảnh (SVG) đặt lên trên chữ "a".
-   Số đo theo font: hộp chữ cao 0.93em trên đường chân chữ, đầu chữ "a" cao 0.312em
-   → đỉnh chữ "a" cách mép trên hộp ~0.62em; dấu cao 0.17em đặt cách đỉnh chữ ~0.07em. */
-.chopin-hoi {
-  position: relative;
-}
-
-.chopin-hoi::after {
-  content: "";
-  position: absolute;
-  left: 0.26em;
-  top: 0.34em;
-  width: 0.14em;
-  height: 0.2em;
-  transform: translateX(-50%);
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 17'%3E%3Cpath d='M2 5.2C1.6 2 5.4 0.6 8.2 1.6c3 1.1 2.6 4.8-0.6 6.1-1.6 0.7-2.3 1.6-2.1 3.3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 17'%3E%3Cpath d='M2 5.2C1.6 2 5.4 0.6 8.2 1.6c3 1.1 2.6 4.8-0.6 6.1-1.6 0.7-2.3 1.6-2.1 3.3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  pointer-events: none;
-}
-
-/* Bản hiển thị không có dấu chỉ để nhìn; khi bôi đen để copy sẽ lấy bản chữ thật có dấu */
-.chopin > [aria-hidden="true"] {
-  user-select: none;
+  white-space: nowrap;
 }
 
 .sr-only {

@@ -1,5 +1,5 @@
 .footer {
-  margin-top: clamp(64px, 8vw, 100px);
+  margin-top: clamp(32px, 4vw, 56px);
   border-top: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   padding: clamp(44px, 6vw, 68px) 0 30px;
@@ -74,7 +74,8 @@ a.metaItem:hover {
   transform: translateX(3px);
 }
 
-.bottom {
+/* ".footer .bottom" để thắng margin: 0 auto của class .container */
+.footer .bottom {
   margin-top: 44px;
   padding-top: 22px;
   border-top: 1px solid var(--border-subtle);
@@ -84,16 +85,6 @@ a.metaItem:hover {
   gap: 12px;
   font-size: 0.84rem;
   color: var(--text-muted);
-}
-
-.copyright {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.heart {
-  color: var(--accent-rose);
 }
 
 @media (max-width: 768px) {

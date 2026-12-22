@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { CuteBow, ScrollReveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
-import { ChopinName } from "@/components/ChopinName";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/config/site";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "Về mình",
-  description: `Câu chuyện cá nhân, định hướng sáng tạo và các kênh mạng xã hội chính thức của ${siteConfig.fullName}.`,
+  description: `${siteConfig.fullName} — mẫu ảnh tự do tại TP. Hồ Chí Minh: dáng cao, mắt to, tóc dài. Street style, editorial, áo dài – cổ phục.`,
 };
 
 export default function AboutPage() {
@@ -20,8 +19,8 @@ export default function AboutPage() {
             <div className={styles.portraitCard}>
               <div className={styles.portraitWrap}>
                 <Image
-                  src="/images/portfolio/img-3399.jpg"
-                  alt={`${siteConfig.fullName} mặc áo dài tím ngồi giữa những chum gốm trong nhà cổ`}
+                  src="/images/portfolio/img-2517.jpg"
+                  alt={`Chân dung ${siteConfig.fullName}: đôi mắt to, khuôn mặt gọn, mái tóc dài xõa qua vai`}
                   fill
                   priority
                   sizes="(max-width: 820px) 100vw, 40vw"
@@ -29,18 +28,20 @@ export default function AboutPage() {
                 />
               </div>
               <p className={`handwritten ${styles.portraitCaption}`}>
-                <ChopinName text={siteConfig.brandName} className={styles.captionName} /> ·{" "}
+                <span className={`signature ${styles.captionName}`}>{siteConfig.brandName}</span> ·{" "}
                 {siteConfig.location}
               </p>
             </div>
 
             <div className={styles.copy}>
-              <CuteBow className={styles.bow} />
               <span className="eyebrow">Mẫu ảnh tự do</span>
               <h1 className={styles.title}>{siteConfig.fullName}</h1>
-              <p className={styles.subtitle}>
-                {siteConfig.tagline} · {siteConfig.location}
-              </p>
+              <p className={styles.subtitle}>{siteConfig.tagline}</p>
+              <ul className={styles.traitList}>
+                {siteConfig.heroTraits.map((trait) => (
+                  <li key={trait}>{trait}</li>
+                ))}
+              </ul>
 
               <div className={styles.bio}>
                 {siteConfig.aboutBio.map((paragraph, index) => (
@@ -55,8 +56,8 @@ export default function AboutPage() {
                   rel="noopener noreferrer"
                   className="btn-primary"
                 >
-                  <Mail size={16} />
-                  Nhắn tin hợp tác
+                  <MessageCircle size={16} />
+                  Đặt lịch chụp
                 </a>
               </div>
             </div>
@@ -65,8 +66,8 @@ export default function AboutPage() {
 
         <section className={styles.section}>
           <ScrollReveal>
-            <span className="eyebrow">Hợp tác &amp; Dịch vụ</span>
-            <h2 className={styles.sectionTitle}>Những điều mình có thể đồng hành cùng bạn</h2>
+            <span className="eyebrow">Hợp tác</span>
+            <h2 className={styles.sectionTitle}>Mình phù hợp cho</h2>
           </ScrollReveal>
 
           <StaggerGroup className={styles.collabGrid}>

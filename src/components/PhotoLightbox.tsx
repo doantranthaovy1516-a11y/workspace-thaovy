@@ -39,7 +39,7 @@ export function PhotoLightbox({ photos }: PhotoLightboxProps) {
 
   return (
     <>
-      <div className={styles.grid}>
+      <div className={styles.grid} data-count={photos.length}>
         {photos.map((photo, index) => (
           <motion.figure
             key={photo.id}

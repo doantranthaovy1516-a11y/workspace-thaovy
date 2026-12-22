@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Camera, MapPin } from "lucide-react";
+import { BookingCta } from "@/components/BookingCta";
 import { PhotoLightbox } from "@/components/PhotoLightbox";
 import { getAlbumBySlug, photoAlbums } from "@/data/albums";
 import styles from "../gallery.module.css";
@@ -39,7 +40,7 @@ export default async function AlbumDetailPage({ params }: AlbumDetailProps) {
       <div className="container">
         <Link href="/gallery" className={styles.backLink}>
           <ArrowLeft size={16} />
-          Quay lại tất cả bộ ảnh
+          Xem tất cả concept
         </Link>
 
         <header className={styles.albumDetailHeader}>
@@ -59,6 +60,14 @@ export default async function AlbumDetailPage({ params }: AlbumDetailProps) {
         </header>
 
         <PhotoLightbox photos={album.photos} />
+
+        <div className={styles.ctaWrap}>
+          <BookingCta
+            id="album-cta"
+            title={`Muốn chụp concept kiểu “${album.title}”?`}
+            description="Gửi mình moodboard, ngày dự kiến và địa điểm qua Instagram — mình sẽ trả lời để cùng chốt lịch."
+          />
+        </div>
       </div>
     </div>
   );

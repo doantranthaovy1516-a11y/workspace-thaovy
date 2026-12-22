@@ -46,10 +46,6 @@
   font-size: 1.35em;
 }
 
-.bow {
-  color: var(--accent-rose);
-}
-
 .copy {
   display: flex;
   flex-direction: column;
@@ -189,4 +185,21 @@
     align-items: flex-start;
     gap: 8px;
   }
+}
+
+.traitList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.traitList li {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-pink);
+  color: var(--accent-cherry);
+  font-size: 0.82rem;
+  font-weight: 600;
 }

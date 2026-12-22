@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { CuteHeart } from "@/components/MotionPrimitives";
-import { ChopinName } from "@/components/ChopinName";
 import { siteConfig } from "@/config/site";
 import styles from "./SiteFooter.module.css";
 
@@ -11,7 +9,7 @@ export function SiteFooter() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.brandCol}>
           <p className={styles.brandName}>
-            <ChopinName text={siteConfig.brandName} />
+            <span className="signature">{siteConfig.brandName}</span>
           </p>
           <p className={styles.tagline}>{siteConfig.tagline}</p>
           <div className={styles.metaList}>
@@ -32,7 +30,7 @@ export function SiteFooter() {
         </div>
 
         <div className={styles.linksCol}>
-          <p className={styles.colTitle}>Góc nhỏ</p>
+          <p className={styles.colTitle}>Khám phá</p>
           <ul className={styles.list}>
             {siteConfig.navLinks.map((item) => (
               <li key={item.href}>
@@ -45,7 +43,7 @@ export function SiteFooter() {
         </div>
 
         <div className={styles.linksCol}>
-          <p className={styles.colTitle}>Social Channels</p>
+          <p className={styles.colTitle}>Mạng xã hội</p>
           <ul className={styles.list}>
             {siteConfig.socials.map((social) => (
               <li key={social.id}>
@@ -65,11 +63,10 @@ export function SiteFooter() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
-        <p className={styles.copyright}>
-          © {new Date().getFullYear()} {siteConfig.fullName} · made with{" "}
-          <CuteHeart size={13} className={styles.heart} /> &amp; soft light.
+        <p>
+          © {new Date().getFullYear()} {siteConfig.fullName}
         </p>
-        <p>Personal Portfolio · Ocean Blue &amp; Silver Edition</p>
+        <p>Mẫu ảnh tự do · {siteConfig.location}</p>
       </div>
     </footer>
   );

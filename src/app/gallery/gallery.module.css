@@ -7,11 +7,6 @@
   margin-bottom: clamp(32px, 5vw, 52px);
 }
 
-.bow {
-  color: var(--accent-rose);
-  margin-bottom: 8px;
-}
-
 .title {
   margin-top: 8px;
   font-size: clamp(2.35rem, 4.6vw, 3.5rem);
@@ -81,18 +76,6 @@
 
 .collageCell:first-of-type {
   grid-row: 1 / -1;
-}
-
-.washiTape {
-  position: absolute;
-  top: 10px;
-  left: 14px;
-  z-index: 2;
-  width: 66px;
-  height: 18px;
-  border-radius: 4px;
-  background-color: rgba(214, 230, 243, 0.88);
-  transform: rotate(-6deg);
 }
 
 .coverImage {
@@ -182,4 +165,8 @@
   .albumRow {
     grid-template-columns: 1fr;
   }
+}
+
+.ctaWrap {
+  margin-top: clamp(40px, 6vw, 72px);
 }

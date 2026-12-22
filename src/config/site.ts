@@ -7,157 +7,142 @@ export interface SocialChannel {
   description: string;
 }
 
-export interface StylePillar {
-  number: string;
+/** Một điểm nổi bật ngoại hình, kèm ảnh chứng minh */
+export interface SignatureFeature {
   title: string;
-  caption: string;
-  description: string;
+  detail: string;
+  image: string;
+  alt: string;
 }
 
-export interface RoadmapGoal {
+export interface BookingStep {
   step: string;
   title: string;
   detail: string;
 }
 
+const portfolio = (key: number | string) => `/images/portfolio/img-${key}.jpg`;
+
 export const siteConfig = {
   brandName: "Thảo Vy",
   fullName: "Đoàn Trần Thảo Vy",
   nickname: "Vy",
-  // Logo 2 tầng trên thanh menu: biệt danh viết tay + tên in hoa nhỏ bên dưới
+  // Logo 2 tầng trên thanh menu: "Mousey" viết tay bay phía trên, "Thảo Vy" bên dưới
   logo: { script: "Mousey", caption: "Thảo Vy" },
-  tagline: "Mẫu ảnh tự do · Street style & Editorial",
+  tagline: "Mẫu ảnh tự do · Street style · Editorial · Áo dài",
   location: "TP. Hồ Chí Minh, Việt Nam",
   // Chưa có email công khai: khách liên hệ qua tin nhắn Instagram
   contact: {
     url: "https://ig.me/m/_mous.ey_hateu_",
-    label: "Nhắn tin qua Instagram",
+    label: "Nhắn Instagram đặt lịch",
   },
-  heroGreeting: "xin chào, mình là",
+  heroEyebrow: "Mẫu ảnh tự do · TP. Hồ Chí Minh",
   heroName: "Thảo Vy",
-  heroHeadline: "cá tính ngoài phố, sang trọng trong khung hình.",
+  heroHeadline: "Dáng cao, mắt to, tóc dài — đứng trước máy là có thần.",
   heroSummary:
-    "Mình là mẫu ảnh tự do tại TP. Hồ Chí Minh, hợp nhất với street style và editorial. Tự nhiên trước máy, vui vẻ khi làm việc cùng ekip — đang nhận lịch chụp với nhiếp ảnh gia, local brand và studio.",
-  quickFacts: [
-    { label: "Đang sống tại", value: "TP. Hồ Chí Minh" },
-    { label: "Công việc", value: "Mẫu ảnh tự do (freelance)" },
-    { label: "Concept hợp nhất", value: "Street style · Editorial" },
+    "Mình nhận chụp street style, editorial và áo dài – cổ phục cho nhiếp ảnh gia, local brand và studio. Lên ảnh toàn thân đẹp, giữ biểu cảm tự nhiên và tự đổi dáng theo nhịp máy — buổi chụp nhẹ nhàng mà ảnh vẫn ra chất.",
+  heroTraits: ["Dáng cao", "Mắt to", "Mặt gọn", "Tóc dài"],
+  signatureFeatures: [
+    {
+      title: "Dáng cao",
+      detail:
+        "Tỉ lệ cơ thể dài, lên ảnh toàn thân đẹp — trang phục lên form rõ, hợp lookbook, váy dài, áo dài.",
+      image: portfolio(3879),
+      alt: "Thảo Vy mặc đầm corset đen dài, đứng toàn thân trên lối đá giữa vườn",
+    },
+    {
+      title: "Đôi mắt to",
+      detail:
+        "Ánh mắt to và có hồn, giữ được cảm xúc ở ảnh cận mặt — hợp beauty, phụ kiện, chân dung.",
+      image: portfolio(5510),
+      alt: "Cận mặt Thảo Vy với đôi mắt to bên vành nón lá",
+    },
+    {
+      title: "Khuôn mặt gọn",
+      detail:
+        "Đường nét gọn gàng — chính diện hay góc nghiêng đều lên hình rõ nét, ít kén góc máy.",
+      image: portfolio(3489),
+      alt: "Chân dung Thảo Vy mặc áo dài tím, khuôn mặt nhìn thẳng ống kính",
+    },
+    {
+      title: "Tóc dài",
+      detail:
+        "Tóc dài tự nhiên: xõa, tết, búi hay để gió thổi — đổi kiểu là đổi luôn tinh thần bộ ảnh.",
+      image: portfolio(3648),
+      alt: "Thảo Vy quay lưng bên lan can, mái tóc dài xõa qua vai",
+    },
+  ] satisfies SignatureFeature[],
+  modelFacts: [
+    { label: "Khu vực", value: "TP. Hồ Chí Minh" },
+    { label: "Concept mạnh", value: "Street style · Editorial · Áo dài" },
+    { label: "Nổi bật", value: "Dáng cao · Mắt to · Tóc dài" },
     { label: "Trạng thái", value: "Đang nhận lịch chụp" },
   ],
+  /**
+   * Thông số người mẫu — khách booking thường hỏi đầu tiên. Điền khi có số đo chính xác,
+   * ví dụ { label: "Chiều cao", value: "1m70" }. Để trống thì trang không hiện khối này.
+   */
+  modelStats: [] as { label: string; value: string }[],
   personalTraits: [
-    "Phóng khoáng",
-    "Thích là làm",
-    "Sáng tạo",
-    "Thẳng thắn",
     "Tự nhiên trước máy",
-    "Dễ làm việc cùng",
+    "Vui vẻ, dễ làm việc",
+    "Thẳng thắn",
+    "Sáng tạo",
+    "Phóng khoáng",
   ],
   aboutBio: [
-    "Chào bạn, mình là Thảo Vy — mẫu ảnh tự do tại TP. Hồ Chí Minh. Mình sống khá phóng khoáng, thích là làm, nên khi đứng trước ống kính mình luôn sẵn sàng thử dáng mới, biểu cảm mới thay vì chỉ giữ một kiểu an toàn.",
-    "Mình hay có ý tưởng và quen nói thẳng điều mình nghĩ, nên trong buổi chụp mình thích góp ý concept, outfit hay góc máy — đồng thời cũng lắng nghe để cả ekip cùng ra được khung hình ưng ý nhất. Mình vừa cần khoảng riêng, vừa thích gặp gỡ, nên làm việc với ekip mới cũng không ngại.",
-    "Nếu bạn là nhiếp ảnh gia đang tìm mẫu cho series mới, một local brand cần lookbook, hay studio cần mẫu cho concept áo dài, kỷ yếu — cứ nhắn mình nhé.",
+    "Mình là Thảo Vy — mẫu ảnh tự do tại TP. Hồ Chí Minh. Điểm mình tự tin nhất là dáng cao, đôi mắt to, khuôn mặt gọn và mái tóc dài: lên ảnh toàn thân thì ra dáng, chụp cận mặt thì vẫn có hồn.",
+    "Trước ống kính mình tự nhiên và chủ động — tự chuyển dáng, đổi biểu cảm theo nhịp bấm máy thay vì giữ một kiểu an toàn. Mình thích góp ý về concept, outfit, góc máy, và cũng lắng nghe để cả ekip ra được khung hình ưng ý nhất.",
+    "Mình hợp nhất với street style, editorial và áo dài – cổ phục. Nếu bạn là nhiếp ảnh gia cần mẫu cho series mới, local brand cần lookbook hay studio cần ảnh mẫu — nhắn mình qua Instagram nhé.",
   ],
-  vision: {
-    eyebrow: "Mong muốn cá nhân",
-    handwritten: "my little dream",
-    title: "Mỗi buổi chụp là một lần thử phiên bản mới của chính mình",
-    description:
-      "Mình muốn xây một portfolio đa dạng nhưng vẫn rõ chất riêng: phóng khoáng, có chính kiến và không ngại thử. Điều mình mong nhất là ekip rời buổi chụp với những khung hình ưng ý và cảm giác làm việc thật thoải mái.",
-    quote: "Thích là làm — rồi cùng nhau làm cho thật đẹp.",
-  },
-  direction: {
-    eyebrow: "Định hướng phát triển",
-    handwritten: "growing forward",
-    title: "Từng bước làm dày portfolio và mở rộng hợp tác",
-    goals: [
-      {
-        step: "01",
-        title: "Mở rộng portfolio street style & editorial",
-        detail:
-          "Thử thêm nhiều bối cảnh phố, ánh sáng studio và kiểu styling khác nhau để bộ ảnh ngày càng đa dạng.",
-      },
-      {
-        step: "02",
-        title: "Đồng hành cùng nhiếp ảnh gia & local brand",
-        detail:
-          "Nhận chụp series cá nhân cùng nhiếp ảnh gia và lookbook cho các thương hiệu thời trang trẻ.",
-      },
-      {
-        step: "03",
-        title: "Hợp tác với studio áo dài & kỷ yếu",
-        detail:
-          "Làm mẫu cho các concept áo dài, cổ phục và kỷ yếu, mang chút cá tính riêng vào nét truyền thống.",
-      },
-    ] satisfies RoadmapGoal[],
-  },
-  personalStyle: {
-    eyebrow: "Phong cách của bản thân",
-    handwritten: "my aesthetic & vibe",
-    title: "Cá tính ngoài phố, sang trọng trong khung hình",
-    description:
-      "Hai concept mình hợp nhất là street style tự do và editorial chỉn chu. Bảng màu nhận diện theo mệnh Thủy của mình: xanh nước biển, xanh navy cùng trắng và bạc — trong trẻo nhưng vẫn có chiều sâu.",
-    palette: [
-      { name: "Trắng sương", hex: "#EEF3F7" },
-      { name: "Xanh nhạt", hex: "#D6E6F3" },
-      { name: "Xanh nước biển", hex: "#3A6F9F" },
-      { name: "Xanh navy", hex: "#1E3F6B" },
-      { name: "Bạc ghi", hex: "#D5DEE7" },
-    ],
-    pillars: [
-      {
-        number: "01",
-        title: "Street style cá tính",
-        caption: "Free & Bold",
-        description:
-          "Outfit mạnh, dáng tự do, năng lượng phóng khoáng giữa phố — không gò bó trong một kiểu pose.",
-      },
-      {
-        number: "02",
-        title: "Editorial sang trọng",
-        caption: "Editorial Mood",
-        description:
-          "Tone màu đậm, ánh sáng có chủ đích, thần thái chỉn chu như một trang tạp chí.",
-      },
-      {
-        number: "03",
-        title: "Tự nhiên trước máy",
-        caption: "Natural on Camera",
-        description:
-          "Không cần hướng dẫn quá nhiều — mình tự chuyển dáng, đổi biểu cảm theo nhịp bấm máy.",
-      },
-      {
-        number: "04",
-        title: "Vui vẻ & thẳng thắn",
-        caption: "Easy to Work With",
-        description:
-          "Không khí buổi chụp thoải mái; có ý tưởng là mình góp, cần chỉnh là mình nói rõ để cả ekip đỡ mất thời gian.",
-      },
-    ] satisfies StylePillar[],
-  },
   collaborations: [
     {
-      title: "Mẫu cho nhiếp ảnh gia",
+      title: "Nhiếp ảnh gia",
       description:
-        "Chụp series cá nhân theo concept street style hoặc editorial; sẵn sàng cùng lên ý tưởng trước buổi chụp.",
+        "Series cá nhân, test shoot, concept street style hoặc editorial. Mình có thể cùng lên moodboard và outfit trước buổi chụp.",
     },
     {
-      title: "Lookbook cho shop & local brand",
+      title: "Local brand & shop thời trang",
       description:
-        "Làm mẫu trang phục, phụ kiện cho bộ sưu tập mới, ảnh sản phẩm và nội dung mạng xã hội.",
+        "Lookbook, ảnh sản phẩm, nội dung mạng xã hội. Dáng cao giúp trang phục lên form rõ, nhất là váy dài và đồ ôm dáng.",
     },
     {
-      title: "Studio áo dài & kỷ yếu",
+      title: "Studio áo dài · cổ phục · kỷ yếu",
       description:
-        "Làm mẫu cho concept áo dài, cổ phục, kỷ yếu và ảnh mẫu để studio giới thiệu dịch vụ.",
+        "Ảnh mẫu giới thiệu dịch vụ, bộ sưu tập áo dài, yếm, khăn vấn. Tóc dài dễ tạo kiểu tết, búi, vấn.",
     },
   ],
+  bookingSteps: [
+    {
+      step: "01",
+      title: "Nhắn Instagram",
+      detail:
+        "Gửi mình concept hoặc moodboard, ngày giờ, địa điểm và mục đích dùng ảnh (cá nhân, lookbook, quảng cáo).",
+    },
+    {
+      step: "02",
+      title: "Chốt chi tiết",
+      detail:
+        "Cùng thống nhất trang phục, makeup – tóc, thời lượng và chi phí trước ngày chụp để không phát sinh.",
+    },
+    {
+      step: "03",
+      title: "Lên hình",
+      detail:
+        "Ngày chụp mình chủ động đổi dáng, đổi biểu cảm theo nhịp máy; cần chỉnh gì cứ nói thẳng, mình chỉnh ngay.",
+    },
+  ] satisfies BookingStep[],
+  finalCta: {
+    title: "Đang tìm mẫu cho buổi chụp sắp tới?",
+    description:
+      "Gửi mình concept và ngày dự kiến qua Instagram — mình sẽ trả lời để cùng chốt lịch.",
+  },
   navLinks: [
     { label: "Trang chủ", href: "/" },
-    { label: "Về mình", href: "/#about" },
-    { label: "Phong cách", href: "/#style" },
-    { label: "Bộ ảnh", href: "/gallery" },
-    { label: "Blog", href: "/blog" },
-    { label: "Social", href: "/#social" },
+    { label: "Nổi bật", href: "/#highlights" },
+    { label: "Concept", href: "/gallery" },
+    { label: "Về mình", href: "/about" },
+    { label: "Đặt lịch", href: "/#booking" },
   ],
   socials: [
     {

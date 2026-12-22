@@ -50,7 +50,7 @@ export function SiteHeader() {
           className={styles.contactLink}
         >
           <Mail size={14} />
-          <span>Liên hệ</span>
+          <span>Đặt lịch</span>
         </a>
 
         <button

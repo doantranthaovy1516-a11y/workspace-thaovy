@@ -1,1001 +1,664 @@
-/* Hero Section */
+/* ===== Dùng chung ===== */
+.cover {
+  object-fit: cover;
+}
+
+.section {
+  padding: clamp(40px, 5.5vw, 68px) 0;
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.sectionHeaderRow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sectionTitle :global(.signature) {
+  font-size: 1.15em;
+  font-weight: 400;
+  padding: 0 0.05em;
+}
+
+.sectionLead {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.sectionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent-cherry);
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-pink);
+  background-color: var(--bg-card);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-bouncy);
+}
+
+.sectionLink:hover {
+  background-color: var(--bg-blush-soft);
+  transform: translateX(3px);
+}
+
+.photoTag,
+.insetTag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(243, 247, 251, 0.92);
+  color: var(--accent-cherry);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+/* ===== Hero ===== */
 .hero {
-  padding: clamp(36px, 5.5vw, 72px) 0 clamp(44px, 6vw, 76px);
+  padding: clamp(36px, 6vw, 72px) 0 clamp(40px, 6vw, 80px);
 }
 
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: clamp(32px, 5vw, 68px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
   align-items: center;
 }
 
 .heroCopy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.heroScript {
-  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-  color: var(--accent-rose);
+  gap: 20px;
 }
 
 .heroTitle {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  line-height: 1.1;
-  color: var(--text-primary);
+  gap: 4px;
 }
 
 .heroName {
-  /* chữ copperplate nét mảnh kiểu "beauty and brains"; chừa chỗ cho dấu hỏi và nét móc */
-  padding: 0.12em 0.1em 0.1em 0;
+  font-size: clamp(4.6rem, 10vw, 7.6rem);
+  line-height: 1.05;
+  /* chừa chỗ cho nét móc chữ viết tay */
+  padding: 0.06em 0.12em 0.04em 0;
   margin-left: -0.04em;
-  font-size: clamp(4.4rem, 9.5vw, 7rem);
-  line-height: 1.1;
 }
 
 .heroHeadline {
-  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  font-weight: 500;
   line-height: 1.15;
+  color: var(--text-primary);
+  max-width: 23ch;
 }
 
 .heroSummary {
   font-size: 1.02rem;
   color: var(--text-secondary);
-  max-width: 52ch;
+  max-width: 54ch;
+}
+
+.traitList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.traitChip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-pink);
+  color: var(--accent-cherry);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 4px;
 }
 
-.quickSocials {
-  margin-top: 10px;
+/* Phương án "split" */
+.heroVisual {
+  position: relative;
+  padding-left: clamp(0px, 4vw, 48px);
+}
+
+.heroMain {
+  position: relative;
+  margin-left: auto;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 78vh;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-polaroid);
+}
+
+.heroInset {
+  position: absolute;
+  left: 0;
+  bottom: -28px;
+  width: clamp(120px, 34%, 200px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 5px solid var(--bg-card);
+  box-shadow: var(--shadow-hover);
+}
+
+.heroMain .photoTag {
+  left: auto;
+  right: 14px;
+  top: 14px;
+  bottom: auto;
+}
+
+.insetTag {
+  left: 8px;
+  bottom: 8px;
+  font-size: 0.68rem;
+  padding: 4px 9px;
+}
+
+/* Phương án "triptych" */
+.triptych {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+
+.triptychPanel {
+  position: relative;
+  aspect-ratio: 2 / 3.4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.triptychPanel:nth-child(2) {
+  aspect-ratio: 2 / 3;
+}
+
+.triptychPanel:nth-child(3) {
+  aspect-ratio: 2 / 3.2;
+}
+
+.triptychPanel .photoTag {
+  left: 8px;
+  bottom: 8px;
+  font-size: 0.66rem;
+  padding: 4px 9px;
+}
+
+/* Phương án "cover" */
+.heroFlush {
+  padding: 0;
+}
+
+.heroCover {
+  position: relative;
+  min-height: min(92vh, 860px);
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.heroCoverShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 18, 30, 0.78) 0%,
+    rgba(10, 18, 30, 0.45) 45%,
+    rgba(10, 18, 30, 0.05) 75%
+  );
+}
+
+.heroCoverInner {
+  position: relative;
+  padding-top: 80px;
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+.heroCopyOnImage {
+  max-width: 560px;
+}
+
+.heroCopyOnImage :global(.eyebrow),
+.heroCopyOnImage .heroHeadline,
+.heroCopyOnImage .heroSummary,
+.heroCopyOnImage .heroName {
+  color: var(--text-on-dark);
+}
+
+/* ===== Điểm nổi bật ===== */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.featureCard {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
-.quickPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 14px;
+.featurePhoto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.featureIndex {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
   border-radius: 999px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.83rem;
-  font-weight: 500;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-cherry);
+  color: var(--text-on-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.featureTitle {
+  margin-top: 6px;
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+}
+
+.featureDetail {
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  transition:
-    border-color var(--transition-fast),
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-bouncy);
 }
 
-.quickPill:hover {
-  border-color: var(--border-pink);
-  background-color: var(--bg-blush-soft);
-  color: var(--accent-cherry);
-  transform: translateY(-2px);
+/* ===== Concept ===== */
+.conceptGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
 }
 
-/* Scrapbook Hero Visual */
-.heroVisual {
+.conceptCard {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.scrapbookStage {
+.conceptPhoto {
   position: relative;
-  width: min(420px, 100%);
-  padding: 18px 8px 34px 28px;
-}
-
-.paperclip {
-  position: absolute;
-  top: -6px;
-  right: 34px;
-  z-index: 6;
-  color: var(--accent-cherry);
-  transform: rotate(10deg);
-  filter: drop-shadow(0 4px 8px rgba(30, 63, 107, 0.16));
-}
-
-.heroSparkleTop {
-  position: absolute;
-  top: 24px;
-  left: 6px;
-  color: var(--accent-rose);
-  animation: softTwinkle 3.4s ease-in-out infinite;
-}
-
-.heroSparkleSmall {
-  position: absolute;
-  bottom: 44px;
-  right: -6px;
-  color: var(--accent-cherry);
-  animation: softTwinkle 2.8s ease-in-out infinite 0.7s;
-}
-
-.mainPolaroid {
-  background-color: var(--bg-card);
-  padding: 14px 14px 20px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-polaroid);
-  transform: rotate(1.4deg);
-  transition: transform 380ms var(--ease-bouncy);
-}
-
-.mainPolaroid:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.portraitFrame {
-  position: relative;
-  width: 100%;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-md);
   overflow: hidden;
   background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
 }
 
-.portraitImage {
-  object-fit: cover;
+.conceptPhoto img {
   object-position: center 30%;
+  transition: transform 520ms var(--ease-smooth);
 }
 
-.polaroidFooter {
-  margin-top: 14px;
-  /* Chừa chỗ bên trái cho ảnh nhỏ (miniPolaroid) để chú thích không bị che */
-  padding: 0 6px 0 150px;
+.conceptCard:hover .conceptPhoto img {
+  transform: scale(1.04);
+}
+
+.conceptBody {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px 10px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
 }
 
-.polaroidScript {
-  font-size: 1.2rem;
-  color: var(--accent-cherry);
-}
-
-.polaroidName {
-  font-size: 1.35em;
-}
-
-.polaroidMeta {
-  font-size: 0.76rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background-color: var(--bg-blush-soft);
-  color: var(--accent-rose);
-  font-weight: 500;
-}
-
-.miniPolaroid {
-  position: absolute;
-  left: -4px;
-  bottom: 0;
-  width: 148px;
-  padding: 8px 8px 12px;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-pink);
-  box-shadow: var(--shadow-hover);
-  transform: rotate(-6deg);
-  animation: gentleFloat 5.6s ease-in-out infinite;
-}
-
-.miniPhotoWrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.miniCaption {
-  display: block;
-  margin-top: 7px;
-  text-align: center;
-  font-size: 1rem;
+.conceptMeta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent-rose);
 }
 
-/* Shared Section Rhythm */
-.section {
-  padding: clamp(34px, 5vw, 60px) 0;
+.conceptTitle {
+  font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+  transition: color var(--transition-fast);
 }
 
-.sectionHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: clamp(24px, 3.5vw, 36px);
-}
-
-.sectionTitle {
-  margin-top: 6px;
-  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
-}
-
-.headerScript {
-  font-size: 1.45rem;
-}
-
-.sectionLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.9rem;
-  font-weight: 500;
+.conceptCard:hover .conceptTitle {
   color: var(--accent-cherry);
-  padding: 8px 16px;
-  border-radius: 999px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  transition:
-    gap var(--transition-fast),
-    background-color var(--transition-fast),
-    transform var(--transition-bouncy);
 }
 
-.sectionLink:hover {
-  gap: 11px;
-  background-color: var(--bg-blush-soft);
-  transform: translateY(-1.5px);
-}
-
-/* Section 1: About Card with Cute Mini Window Frame */
+/* ===== Về mình ===== */
 .aboutCard {
   display: grid;
-  grid-template-columns: 330px 1fr;
-  gap: clamp(28px, 4.5vw, 56px);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 64px);
   align-items: center;
-  padding: clamp(24px, 4vw, 44px);
+  padding: clamp(20px, 3.5vw, 40px);
   border-radius: var(--radius-xl);
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
 }
 
-.windowColumn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.windowFrame {
-  width: 100%;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-pink);
-  background-color: var(--bg-canvas);
-  box-shadow: var(--shadow-card);
-}
-
-.windowBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background-color: var(--bg-blush-soft);
-  border-bottom: 1px solid var(--border-pink);
-}
-
-.windowDots {
-  display: flex;
-  gap: 6px;
-}
-
-.dotCherry,
-.dotBlush,
-.dotSand {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-}
-
-.dotCherry {
-  background-color: var(--accent-cherry);
-}
-
-.dotBlush {
-  background-color: var(--accent-rose);
-}
-
-.dotSand {
-  background-color: var(--bg-sand);
-}
-
-.windowTitle {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-}
-
-.windowPhotoWrap {
+.aboutPhoto {
   position: relative;
-  width: 100%;
-  /* đúng tỉ lệ ảnh dọc 2:3 để hiện trọn tấm, không cắt */
   aspect-ratio: 2 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
-.windowNote {
-  font-size: 1.28rem;
-  color: var(--accent-rose);
-}
-
-.aboutContent {
+.aboutCopy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-.bioParagraphs {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.aboutText {
   color: var(--text-secondary);
-  font-size: 0.98rem;
 }
 
-.factsGrid {
+.factGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 4px;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 .factItem {
   padding: 12px 14px;
   border-radius: var(--radius-sm);
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-blush-soft);
   border: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 
-.factLabel {
+.factItem dt {
   font-size: 0.74rem;
   color: var(--text-muted);
 }
 
-.factValue {
-  font-size: 0.89rem;
-  font-weight: 500;
+.factItem dd {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-.traitsWrap {
+.personalityList {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
 }
 
-.traitChip {
-  padding: 6px 14px;
+.personalityList li {
+  padding: 5px 12px;
   border-radius: 999px;
-  background-color: var(--bg-blush-soft);
   border: 1px solid var(--border-pink);
-  color: var(--accent-cherry);
   font-size: 0.82rem;
-  font-weight: 500;
-}
-
-/* Section 2: Vision & Growth Direction */
-.visionGrid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(20px, 3vw, 32px);
-}
-
-.visionCard,
-.directionCard {
-  padding: clamp(26px, 3.6vw, 40px);
-  border-radius: var(--radius-xl);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  box-shadow: var(--shadow-card);
-}
-
-.visionCard {
-  background-color: var(--bg-blush-soft);
-  border: 1px solid var(--border-pink);
-}
-
-.directionCard {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-}
-
-.cardTopRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.cardScript {
-  font-size: 1.25rem;
-}
-
-.cardHeading {
-  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
-}
-
-.cardCopy {
-  color: var(--text-secondary);
-  font-size: 0.96rem;
-}
-
-.cuteQuote {
-  margin-top: auto;
-  padding: 18px 20px;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-card);
-  border: 1px dashed var(--accent-rose);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-style: italic;
-  color: var(--accent-cherry);
-}
-
-.roadmapList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 4px;
-}
-
-.roadmapItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.stepBadge {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background-color: var(--bg-blush);
-  color: var(--accent-cherry);
-  font-size: 0.8rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2px;
-}
-
-.roadmapTitle {
-  font-family: var(--font-sans);
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.roadmapDetail {
-  margin-top: 3px;
-  font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
-/* Section 3: Personal Style & Palette */
-.centeredHeader {
-  text-align: center;
-  max-width: 64ch;
-  margin: 0 auto clamp(28px, 4vw, 42px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.sectionBow {
-  color: var(--accent-rose);
-  margin-bottom: 8px;
-}
-
-.centeredLead {
-  margin-top: 10px;
-  color: var(--text-secondary);
-  font-size: 0.98rem;
-}
-
-.paletteStrip {
-  margin-top: 22px;
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-}
-
-.swatchItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.swatchCircle {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(20, 28, 38, 0.12);
-}
-
-.swatchName {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.styleGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.styleCard {
-  height: 100%;
-  padding: 24px 22px;
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition:
-    transform var(--transition-bouncy),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-.styleCard:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-pink);
-  box-shadow: var(--shadow-hover);
-}
-
-.styleTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.styleNum {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-cherry);
-  padding: 3px 9px;
-  border-radius: 999px;
-  background-color: var(--bg-blush-soft);
-}
-
-.styleCaption {
-  font-size: 1.05rem;
-}
-
-.styleTitle {
-  font-size: 1.42rem;
-}
-
-.styleDesc {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-/* Section 4: Social Hub */
-.socialGrid {
+/* ===== Đặt lịch ===== */
+.collabGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: clamp(14px, 2vw, 22px);
 }
 
-.socialCard {
+.collabCard {
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   padding: 24px;
   border-radius: var(--radius-lg);
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  transition:
-    transform var(--transition-bouncy),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-.socialCard:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-rose);
-  box-shadow: var(--shadow-hover);
-}
-
-.socialCollab {
-  background-color: var(--bg-blush-soft);
-  border-color: var(--border-pink);
-}
-
-.socialTop {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.socialBadge {
-  font-size: 0.74rem;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: var(--bg-canvas);
-  color: var(--text-muted);
-}
-
-.socialBadgeCherry {
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: var(--bg-cherry);
-  color: var(--text-on-dark);
-}
-
-.socialArrow {
-  color: var(--accent-rose);
-  transition:
-    transform var(--transition-bouncy),
-    color var(--transition-fast);
-}
-
-.socialCard:hover .socialArrow {
-  color: var(--accent-cherry);
-  transform: translate(3px, -3px);
-}
-
-.socialName {
+.collabTitle {
   font-size: 1.5rem;
 }
 
-.socialHandle {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--accent-cherry);
-  margin-top: 2px;
+.collabText {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
 }
 
-.socialDesc {
+.stepsWrap {
+  margin-top: clamp(32px, 5vw, 52px);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-blush-soft);
+  border: 1px solid var(--border-pink);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.stepsTitle {
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+}
+
+.stepList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+  width: 100%;
+}
+
+.stepItem {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-cherry);
+  color: var(--text-on-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stepName {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.stepText {
   font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
-/* Section 5: Polaroid Photo Albums with Cute Washi Tape */
-.albumGrid {
+/* ===== Mạng xã hội ===== */
+.socialGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3.5vw, 40px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
 }
 
-.albumCard {
+.socialCard {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px 16px 24px;
+  height: 100%;
+  padding: 22px 24px;
   border-radius: var(--radius-lg);
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-polaroid);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   transition:
-    transform 340ms var(--ease-bouncy),
-    box-shadow var(--transition-fast),
+    transform var(--transition-bouncy),
     border-color var(--transition-fast);
 }
 
-.tiltLeft {
-  transform: rotate(-0.8deg);
-}
-
-.tiltRight {
-  transform: rotate(0.8deg);
-}
-
-.albumCard:hover {
-  transform: rotate(0deg) translateY(-6px);
+.socialCard:hover {
+  transform: translateY(-3px);
   border-color: var(--border-pink);
-  box-shadow: var(--shadow-hover);
 }
 
-.washiTape {
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 92px;
-  height: 22px;
-  border-radius: 4px;
-  background-color: rgba(214, 230, 243, 0.85);
-  border: 1px solid rgba(79, 134, 184, 0.25);
-  z-index: 2;
+.socialName {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
-.albumImageWrap {
-  position: relative;
-  width: 100%;
-  /* khung dọc để thấy trọn người mẫu, không chỉ phần đầu */
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background-color: var(--bg-surface);
-}
-
-.albumImage {
-  object-fit: cover;
-  object-position: center 30%;
-  transition: transform 520ms var(--ease-smooth);
-}
-
-.albumCard:hover .albumImage {
-  transform: scale(1.04);
-}
-
-.albumBody {
-  padding: 0 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.albumMeta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.albumTitle {
-  font-size: 1.75rem;
-  transition: color var(--transition-fast);
-}
-
-.albumCard:hover .albumTitle {
+.socialHandle {
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--accent-cherry);
 }
 
-.albumSubtitle {
-  font-size: 0.94rem;
+.socialDesc {
+  margin-top: 6px;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
-.albumCamera {
-  margin-top: 4px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
+.socialArrow {
+  position: absolute;
+  top: 22px;
+  right: 22px;
   color: var(--accent-rose);
 }
 
-/* Section 6: Blog Cards */
-.postList {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.postCard {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 24px;
-  align-items: center;
-  padding: 18px;
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition:
-    transform var(--transition-bouncy),
-    box-shadow var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-.postCard:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-pink);
-  box-shadow: var(--shadow-hover);
-}
-
-.postThumb {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.postImage {
-  object-fit: cover;
-  transition: transform 460ms var(--ease-smooth);
-}
-
-.postCard:hover .postImage {
-  transform: scale(1.04);
-}
-
-.postContent {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.postMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.categoryTag {
-  padding: 3px 11px;
-  border-radius: 999px;
-  background-color: var(--bg-blush);
-  color: var(--accent-cherry);
-  font-weight: 500;
-}
-
-.postTitle {
-  font-size: clamp(1.42rem, 2.3vw, 1.8rem);
-  transition: color var(--transition-fast);
-}
-
-.postCard:hover .postTitle {
-  color: var(--accent-cherry);
-}
-
-.postExcerpt {
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-}
-
-/* Section 7: Deep Cherry Burgundy Banner */
-.cherryBanner {
-  padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 56px);
-  border-radius: var(--radius-xl);
-  background-color: var(--bg-cherry);
-  color: var(--text-on-dark);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  box-shadow: 0 24px 52px -24px rgba(30, 63, 107, 0.55);
-}
-
-.bannerBow {
-  color: var(--bg-blush);
-}
-
-.bannerScript {
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-  color: var(--bg-blush);
-}
-
-.bannerTitle {
-  color: var(--text-on-dark);
-  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
-  max-width: 24ch;
-}
-
-.bannerCopy {
-  color: var(--text-on-dark-muted);
-  max-width: 54ch;
-  font-size: 0.97rem;
-}
-
-.bannerActions {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.bannerSecondaryLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-on-dark);
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(243, 247, 251, 0.35);
-  transition:
-    background-color var(--transition-fast),
-    transform var(--transition-bouncy);
-}
-
-.bannerSecondaryLink:hover {
-  background-color: rgba(243, 247, 251, 0.12);
-  transform: translateY(-2px);
-}
-
-/* Responsive Breakpoints */
-@media (max-width: 980px) {
-  .heroGrid,
-  .aboutCard,
-  .visionGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .windowColumn {
-    max-width: 340px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  .styleGrid {
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .featureGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .conceptGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  /* điện thoại: ảnh lên trước để khách thấy người mẫu ngay khi mở trang */
+  .heroVisual {
+    order: -1;
+    padding-left: 0;
+    margin-bottom: 20px;
+  }
+
+  .heroMain {
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .heroInset {
+    left: auto;
+    right: -6px;
+    bottom: -22px;
+    width: 34%;
+  }
+
+  .aboutCard {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutPhoto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .collabGrid,
+  .stepList,
   .socialGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+
+  .heroCoverShade {
+    background: linear-gradient(
+      0deg,
+      rgba(10, 18, 30, 0.85) 0%,
+      rgba(10, 18, 30, 0.45) 55%,
+      rgba(10, 18, 30, 0.05) 85%
+    );
   }
 }
 
-@media (max-width: 720px) {
-  .styleGrid,
-  .socialGrid,
-  .albumGrid,
-  .factsGrid {
+@media (max-width: 560px) {
+  /* điện thoại: giữ 2 cột để lướt nhanh qua các concept */
+  .conceptGrid {
+    gap: 14px 12px;
+  }
+
+  .conceptTitle {
+    font-size: 1.15rem;
+  }
+
+  .conceptMeta {
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+
+  .featureDetail {
+    font-size: 0.86rem;
+  }
+
+  .factGrid {
     grid-template-columns: 1fr;
-  }
-
-  .postCard {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .miniPolaroid {
-    width: 124px;
-    left: 0;
-  }
-
-  .polaroidFooter {
-    padding-left: 112px;
-  }
-
-  .scrapbookStage {
-    padding-left: 16px;
   }
 }
